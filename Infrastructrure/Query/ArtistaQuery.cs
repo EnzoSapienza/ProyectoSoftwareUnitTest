@@ -12,20 +12,20 @@ namespace Infrastructrure.Query
 {
     public class ArtistaQuery:IArtistaQuery
     {
-        private readonly TemplateContext _context;
-        public ArtistaQuery(TemplateContext context)
+        private readonly TaskDbContext _context;
+        public ArtistaQuery(TaskDbContext context)
         {
             _context = context;
         }
 
-        public async Task<List<Artista>> GetAllArtistas()
-        {
-            return await _context.Artistas.ToListAsync();
-        }
+        //public async Task<List<Artista>> GetAllArtistas()
+        //{
+        //    return await _context.Artistas.ToListAsync();
+        //}
 
-        public Task<Artista> GetArtistaById(int id)
-        {
-            return _context.Artistas.FirstOrDefaultAsync(a => a.ArtistaId == id);
-        }
+        //public Task<Artista> GetArtistaById(int id)
+        //{
+        //    return _context.Artistas.FirstOrDefaultAsync(a => a.ArtistaId == id);
+        //}
     }
 }

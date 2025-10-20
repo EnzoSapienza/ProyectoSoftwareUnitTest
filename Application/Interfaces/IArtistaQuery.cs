@@ -9,7 +9,7 @@ namespace Application.Interfaces
 {
     public interface IArtistaQuery
     {
-        Task<Artista> GetArtistaById(int id);
-        Task<List<Artista>> GetAllArtistas();
+        //Task<Artista> GetArtistaById(int id);
+        //Task<List<Artista>> GetAllArtistas();
     }
 }

@@ -24,99 +24,99 @@ namespace Application.UseCases
             _genericoMapper = genericoMapper;
         }
 
-        public async Task<ArtistaResponse> CreateArtista(ArtistaRequest request)
-        {
-            try
-            {
-                await CheckArtistaNombre(request);
-                var artista = new Artista
-                {
-                    Nombre = request.Nombre
-                };
-                var result = await _command.CreateArtista(artista);
+        //public async Task<ArtistaResponse> CreateArtista(ArtistaRequest request)
+        //{
+        //    try
+        //    {
+        //        await CheckArtistaNombre(request);
+        //        var artista = new Artista
+        //        {
+        //            Nombre = request.Nombre
+        //        };
+        //        var result = await _command.CreateArtista(artista);
 
-                return await _genericoMapper.GetArtistaResponse(result);
+        //        return await _genericoMapper.GetArtistaResponse(result);
 
-            }
-            catch (ExceptionBadRequest ex)
-            {
+        //    }
+        //    catch (ExceptionBadRequest ex)
+        //    {
 
-                throw new ExceptionBadRequest(ex.Message);
-            }
-        }
+        //        throw new ExceptionBadRequest(ex.Message);
+        //    }
+        //}
 
-        public async Task<ArtistaResponse> DeleteArtista(int id)
-        {
-            try
-            {
-                await CheckArtistaId(id);
-                var artistaBorrado = await _command.DeleteArtista(id);
-                return await _genericoMapper.GetArtistaResponse(artistaBorrado);
-            }
-            catch (ExceptionNotFound ex)
-            {
+        //public async Task<ArtistaResponse> DeleteArtista(int id)
+        //{
+        //    try
+        //    {
+        //        await CheckArtistaId(id);
+        //        var artistaBorrado = await _command.DeleteArtista(id);
+        //        return await _genericoMapper.GetArtistaResponse(artistaBorrado);
+        //    }
+        //    catch (ExceptionNotFound ex)
+        //    {
 
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        public async Task<ArtistaResponse> GetArtistaById(int id)
-        {
-            try
-            {
-                await CheckArtistaId(id);
-                var artista = await _query.GetArtistaById(id);
-                return await _genericoMapper.GetArtistaResponse(artista);
-            }
-            catch (ExceptionNotFound ex)
-            {
+        //public async Task<ArtistaResponse> GetArtistaById(int id)
+        //{
+        //    try
+        //    {
+        //        await CheckArtistaId(id);
+        //        var artista = await _query.GetArtistaById(id);
+        //        return await _genericoMapper.GetArtistaResponse(artista);
+        //    }
+        //    catch (ExceptionNotFound ex)
+        //    {
 
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        public async Task<List<ArtistaResponse>> GetAllArtistas()
-        {
-            var list = await _query.GetAllArtistas();
-            return await _genericoMapper.GetAllArtistasResponse(list);
-        }
+        //public async Task<List<ArtistaResponse>> GetAllArtistas()
+        //{
+        //    var list = await _query.GetAllArtistas();
+        //    return await _genericoMapper.GetAllArtistasResponse(list);
+        //}
 
-        public async Task<ArtistaResponse> UpdateArtista(ArtistaRequest request, int id)
-        {
-            try
-            {
-                await CheckArtistaNombre(request);
-                await CheckArtistaId(id);
-                var artistaUpdated = await _command.UpdateArtista(request, id);
-                return await _genericoMapper.GetArtistaResponse(artistaUpdated);
-            }
-            catch (ExceptionBadRequest ex)
-            {
+        //public async Task<ArtistaResponse> UpdateArtista(ArtistaRequest request, int id)
+        //{
+        //    try
+        //    {
+        //        await CheckArtistaNombre(request);
+        //        await CheckArtistaId(id);
+        //        var artistaUpdated = await _command.UpdateArtista(request, id);
+        //        return await _genericoMapper.GetArtistaResponse(artistaUpdated);
+        //    }
+        //    catch (ExceptionBadRequest ex)
+        //    {
 
-                throw new ExceptionBadRequest(ex.Message);
-            }
-            catch(ExceptionNotFound ex)
-            {
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionBadRequest(ex.Message);
+        //    }
+        //    catch(ExceptionNotFound ex)
+        //    {
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        private Task CheckArtistaNombre(ArtistaRequest request)
-        {
-            if (request.Nombre.Contains("string"))
-            {
-                throw new ExceptionBadRequest("el nombre del artista no puede ser string");
-            }
-            else
-                return Task.CompletedTask;
-        }
-        private async Task CheckArtistaId(int id)
-        {
-            if (await _query.GetArtistaById(id)==null)
-            {
-                throw new ExceptionNotFound("No hay Artista con ese id");
-            }
-        }
+        //private Task CheckArtistaNombre(ArtistaRequest request)
+        //{
+        //    if (request.Nombre.Contains("string"))
+        //    {
+        //        throw new ExceptionBadRequest("el nombre del artista no puede ser string");
+        //    }
+        //    else
+        //        return Task.CompletedTask;
+        //}
+        //private async Task CheckArtistaId(int id)
+        //{
+        //    if (await _query.GetArtistaById(id)==null)
+        //    {
+        //        throw new ExceptionNotFound("No hay Artista con ese id");
+        //    }
+        //}
 
 
     }

@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Infrastructrure.Migrations
 {
-    [DbContext(typeof(TemplateContext))]
+    [DbContext(typeof(TaskDbContext))]
     [Migration("20240827193652_inicial")]
     partial class inicial
     {

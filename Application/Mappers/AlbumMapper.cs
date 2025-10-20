@@ -18,33 +18,33 @@ namespace Application.Mappers
             _genericoMapper = genericoMapper;
         }
 
-        public async Task<AlbumResponse> GetAlbumResponse(Album album)
-        {
-            var response = new AlbumResponse
-            {
-                AlbumId = album.AlbumId,
-                Nombre = album.Nombre,
-                Artista = await _genericoMapper.GetArtistaResponse(album.Artista),
-                Genero = await _genericoMapper.GetGeneroResponse(album.Genero),
-            };
-            return response;
-        }
+        //public async Task<AlbumResponse> GetAlbumResponse(Album album)
+        //{
+        //    var response = new AlbumResponse
+        //    {
+        //        AlbumId = album.AlbumId,
+        //        Nombre = album.Nombre,
+        //        Artista = await _genericoMapper.GetArtistaResponse(album.Artista),
+        //        Genero = await _genericoMapper.GetGeneroResponse(album.Genero),
+        //    };
+        //    return response;
+        //}
 
-        public async Task<List<AlbumResponse>> GetAllAlbums(List<Album> Albumes)
-        {
-            List<AlbumResponse> lista = new List<AlbumResponse>();
-            foreach (var album in Albumes) 
-            {
-                var response = new AlbumResponse
-                {
-                    AlbumId = album.AlbumId,
-                    Nombre = album.Nombre,
-                    Artista = await _genericoMapper.GetArtistaResponse(album.Artista),
-                    Genero = await _genericoMapper.GetGeneroResponse(album.Genero),
-                };
-                lista.Add(response);
-            }
-            return lista;
-        }
+        //public async Task<List<AlbumResponse>> GetAllAlbums(List<Album> Albumes)
+        //{
+        //    List<AlbumResponse> lista = new List<AlbumResponse>();
+        //    foreach (var album in Albumes) 
+        //    {
+        //        var response = new AlbumResponse
+        //        {
+        //            AlbumId = album.AlbumId,
+        //            Nombre = album.Nombre,
+        //            Artista = await _genericoMapper.GetArtistaResponse(album.Artista),
+        //            Genero = await _genericoMapper.GetGeneroResponse(album.Genero),
+        //        };
+        //        lista.Add(response);
+        //    }
+        //    return lista;
+        //}
     }
 }

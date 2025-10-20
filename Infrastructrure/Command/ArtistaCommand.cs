@@ -13,12 +13,12 @@ namespace Infrastructrure.Command
 {
     public class ArtistaCommand:IArtistaCommand
     {
-        private readonly TemplateContext _context;
-        public ArtistaCommand(TemplateContext context)
+        private readonly TaskDbContext _context;
+        public ArtistaCommand(TaskDbContext context)
         {
             _context = context;
         }
-
+        /*
         public async Task<Artista> CreateArtista(Artista artista)
         {
             _context.Artistas.Add(artista);
@@ -41,5 +41,6 @@ namespace Infrastructrure.Command
             await _context.SaveChangesAsync();
             return artistaUpdated;
         }
+        */
     }
 }

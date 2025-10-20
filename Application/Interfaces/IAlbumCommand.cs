@@ -10,8 +10,10 @@ namespace Application.Interfaces
 {
     public interface IAlbumCommand
     {
+        /*
         Task<Album> CreateAlbum(Album album);
         Task<Album> UpdateAlbum(AlbumRequest album, int id);
         Task<Album> DeleteAlbum(int id);
+        */
     }
 }

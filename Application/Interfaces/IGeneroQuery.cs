@@ -9,7 +9,7 @@ namespace Application.Interfaces
 {
     public interface IGeneroQuery
     {
-        Task<Genero> GetGeneroById(int id);
-        Task<List<Genero>> GetAllGeneros();
+        //Task<Genero> GetGeneroById(int id);
+        //Task<List<Genero>> GetAllGeneros();
     }
 }

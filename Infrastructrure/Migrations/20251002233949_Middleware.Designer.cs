@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Infrastructrure.Migrations
 {
-    [DbContext(typeof(TemplateContext))]
+    [DbContext(typeof(TaskDbContext))]
     [Migration("20251002233949_Middleware")]
     partial class Middleware
     {

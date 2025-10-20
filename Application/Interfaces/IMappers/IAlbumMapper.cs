@@ -10,7 +10,7 @@ namespace Application.Interfaces.IMappers
 {
     public interface IAlbumMapper
     {
-        Task<AlbumResponse> GetAlbumResponse(Album album);
-        Task<List<AlbumResponse>> GetAllAlbums(List<Album> Albumes);
+        //Task<AlbumResponse> GetAlbumResponse(Album album);
+        //Task<List<AlbumResponse>> GetAllAlbums(List<Album> Albumes);
     }
 }

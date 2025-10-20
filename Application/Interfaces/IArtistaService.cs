@@ -10,10 +10,10 @@ namespace Application.Interfaces
 {
     public interface IArtistaService
     {
-        Task<ArtistaResponse>CreateArtista(ArtistaRequest request);
-        Task<ArtistaResponse>UpdateArtista(ArtistaRequest request, int id);
-        Task<ArtistaResponse> DeleteArtista(int id);
-        Task<ArtistaResponse> GetArtistaById(int id);
-        Task<List<ArtistaResponse>> GetAllArtistas();
+        //Task<ArtistaResponse>CreateArtista(ArtistaRequest request);
+        //Task<ArtistaResponse>UpdateArtista(ArtistaRequest request, int id);
+        //Task<ArtistaResponse> DeleteArtista(int id);
+        //Task<ArtistaResponse> GetArtistaById(int id);
+        //Task<List<ArtistaResponse>> GetAllArtistas();
     }
 }

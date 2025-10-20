@@ -13,12 +13,12 @@ namespace Infrastructrure.Command
 {
     public class GeneroCommand:IGeneroCommand
     {
-        private readonly TemplateContext _context;
-        public GeneroCommand(TemplateContext context)
+        private readonly TaskDbContext _context;
+        public GeneroCommand(TaskDbContext context)
         {
             _context = context;
         }
-
+        /*
         public async Task<Genero> CreateGenero(Genero genero)
         {
             _context.Generos.Add(genero);
@@ -41,5 +41,6 @@ namespace Infrastructrure.Command
             await _context.SaveChangesAsync();
             return generoUpdated;
         }
+        */
     }
 }

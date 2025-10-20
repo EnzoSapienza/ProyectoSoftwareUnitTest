@@ -29,98 +29,98 @@ namespace Application.UseCases
             _artistaService = artistaService;
         }
 
-        public async Task<AlbumResponse> CreateAlbum(AlbumRequest request)
-        {
-            try
-            {
-                await CheckAlbumNombre(request);
-                var genero = new Album
-                {
-                    Nombre = request.Nombre
-                };
-                var result = await _command.CreateAlbum(genero);
+        //public async Task<AlbumResponse> CreateAlbum(AlbumRequest request)
+        //{
+        //    try
+        //    {
+        //        await CheckAlbumNombre(request);
+        //        var genero = new Album
+        //        {
+        //            Nombre = request.Nombre
+        //        };
+        //        var result = await _command.CreateAlbum(genero);
 
-                return await _mapper.GetAlbumResponse(await _query.GetAlbumById(request.GeneroId));
+        //        return await _mapper.GetAlbumResponse(await _query.GetAlbumById(request.GeneroId));
 
-            }
-            catch (ExceptionBadRequest ex)
-            {
+        //    }
+        //    catch (ExceptionBadRequest ex)
+        //    {
 
-                throw new ExceptionBadRequest(ex.Message);
-            }
-        }
+        //        throw new ExceptionBadRequest(ex.Message);
+        //    }
+        //}
 
-        public async Task<AlbumResponse> DeleteAlbum(int id)
-        {
-            try
-            {
-                await CheckAlbumId(id);
-                var generoBorrado = await _command.DeleteAlbum(id);
-                return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
-            }
-            catch (ExceptionNotFound ex)
-            {
+        //public async Task<AlbumResponse> DeleteAlbum(int id)
+        //{
+        //    try
+        //    {
+        //        await CheckAlbumId(id);
+        //        var generoBorrado = await _command.DeleteAlbum(id);
+        //        return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
+        //    }
+        //    catch (ExceptionNotFound ex)
+        //    {
 
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        public async Task<AlbumResponse> GetAlbumById(int id)
-        {
-            try
-            {
-                await CheckAlbumId(id);
-                var genero = await _query.GetAlbumById(id);
-                return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
-            }
-            catch (ExceptionNotFound ex)
-            {
+        //public async Task<AlbumResponse> GetAlbumById(int id)
+        //{
+        //    try
+        //    {
+        //        await CheckAlbumId(id);
+        //        var genero = await _query.GetAlbumById(id);
+        //        return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
+        //    }
+        //    catch (ExceptionNotFound ex)
+        //    {
 
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        public async Task<List<AlbumResponse>> GetAllAlbums()
-        {
-            var list = await _query.GetAllAlbums();
-            return await _mapper.GetAllAlbums(list);
-        }
+        //public async Task<List<AlbumResponse>> GetAllAlbums()
+        //{
+        //    var list = await _query.GetAllAlbums();
+        //    return await _mapper.GetAllAlbums(list);
+        //}
 
-        public async Task<AlbumResponse> UpdateAlbum(AlbumRequest request, int id)
-        {
-            try
-            {
-                await CheckAlbumNombre(request);
-                await CheckAlbumId(id);
-                var albumUpdated = await _command.UpdateAlbum(request, id);
-                return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
-            }
-            catch (ExceptionBadRequest ex)
-            {
+        //public async Task<AlbumResponse> UpdateAlbum(AlbumRequest request, int id)
+        //{
+        //    try
+        //    {
+        //        await CheckAlbumNombre(request);
+        //        await CheckAlbumId(id);
+        //        var albumUpdated = await _command.UpdateAlbum(request, id);
+        //        return await _mapper.GetAlbumResponse(await _query.GetAlbumById(id));
+        //    }
+        //    catch (ExceptionBadRequest ex)
+        //    {
 
-                throw new ExceptionBadRequest(ex.Message);
-            }
-            catch (ExceptionNotFound ex)
-            {
-                throw new ExceptionNotFound(ex.Message);
-            }
-        }
+        //        throw new ExceptionBadRequest(ex.Message);
+        //    }
+        //    catch (ExceptionNotFound ex)
+        //    {
+        //        throw new ExceptionNotFound(ex.Message);
+        //    }
+        //}
 
-        private Task CheckAlbumNombre(AlbumRequest request)
-        {
-            if (request.Nombre.Contains("string"))
-            {
-                throw new ExceptionBadRequest("el nombre del Album no puede ser string");
-            }
-            else
-                return Task.CompletedTask;
-        }
-        private async Task CheckAlbumId(int id)
-        {
-            if (await _query.GetAlbumById(id) == null)
-            {
-                throw new ExceptionNotFound("No hay Album con ese id");
-            }
-        }
+        //private Task CheckAlbumNombre(AlbumRequest request)
+        //{
+        //    if (request.Nombre.Contains("string"))
+        //    {
+        //        throw new ExceptionBadRequest("el nombre del Album no puede ser string");
+        //    }
+        //    else
+        //        return Task.CompletedTask;
+        //}
+        //private async Task CheckAlbumId(int id)
+        //{
+        //    if (await _query.GetAlbumById(id) == null)
+        //    {
+        //        throw new ExceptionNotFound("No hay Album con ese id");
+        //    }
+        //}
     }
 }

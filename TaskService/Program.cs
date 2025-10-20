@@ -54,7 +54,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration["ConnectionString"];
-builder.Services.AddDbContext<TemplateContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));
 
 // -------------------- JWT Placeholder --------------------
 // Cuando tengamos el microservicio de usuarios, descomentar y configurar JWT
@@ -103,5 +103,12 @@ app.UseAuthorization();
 app.UseMiddleware<ExceptionMiddleware>();
 
 app.MapControllers();
+
+// Apply migrations
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<TaskDbContext>();
+    db.Database.Migrate();
+}
 
 app.Run();

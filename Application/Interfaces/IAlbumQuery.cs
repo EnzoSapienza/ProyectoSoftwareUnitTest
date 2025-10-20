@@ -9,7 +9,7 @@ namespace Application.Interfaces
 {
     public interface IAlbumQuery
     {
-        Task<Album> GetAlbumById(int id);
-        Task<List<Album>> GetAllAlbums();
+        //Task<Album> GetAlbumById(int id);
+        //Task<List<Album>> GetAllAlbums();
     }
 }

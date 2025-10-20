@@ -17,49 +17,50 @@ namespace Template.Controllers
         {
             _albumService = albumService;
         }
-        [HttpPost]
-        [ProducesResponseType(typeof(AlbumResponse), 201)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ApiError), StatusCodes.Status409Conflict)]
-        public async Task<IActionResult> CreateAlbum(AlbumRequest request)
-        {
-            var result = await _albumService.CreateAlbum(request);
-            return new JsonResult(result) { StatusCode = 201 };
-        }
-        [HttpPut("{id}")]
-        [ProducesResponseType(typeof(AlbumResponse), 200)]
-        public async Task<IActionResult> UpdateAlbum(AlbumRequest request, int id)
-        {
 
-            var result = await _albumService.UpdateAlbum(request, id);
-            return Ok(result);
-        }
+        //[HttpPost]
+        //[ProducesResponseType(typeof(AlbumResponse), 201)]
+        //[ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        //[ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        //[ProducesResponseType(typeof(ApiError), StatusCodes.Status409Conflict)]
+        //public async Task<IActionResult> CreateAlbum(AlbumRequest request)
+        //{
+        //    var result = await _albumService.CreateAlbum(request);
+        //    return new JsonResult(result) { StatusCode = 201 };
+        //}
+        //[HttpPut("{id}")]
+        //[ProducesResponseType(typeof(AlbumResponse), 200)]
+        //public async Task<IActionResult> UpdateAlbum(AlbumRequest request, int id)
+        //{
 
-        [HttpGet("{id}")]
-        [ProducesResponseType(typeof(AlbumResponse), 200)]
-        public async Task<IActionResult> GetAlbumById(int id)
-        {
-            var result = await _albumService.GetAlbumById(id);
-            return Ok(result);
-        }
+        //    var result = await _albumService.UpdateAlbum(request, id);
+        //    return Ok(result);
+        //}
 
-        [HttpGet]
-        [ProducesResponseType(typeof(List<AlbumResponse>), 200)]
-        public async Task<IActionResult> GetAllGeneros()
-        {
-            var result = await _albumService.GetAllAlbums();
-            return Ok(result);
-        }
+        //[HttpGet("{id}")]
+        //[ProducesResponseType(typeof(AlbumResponse), 200)]
+        //public async Task<IActionResult> GetAlbumById(int id)
+        //{
+        //    var result = await _albumService.GetAlbumById(id);
+        //    return Ok(result);
+        //}
 
-        [HttpDelete]
-        [ProducesResponseType(typeof(ArtistaResponse), 200)]
-        public async Task<IActionResult> DeleteGeneroById(int id)
-        {
+        //[HttpGet]
+        //[ProducesResponseType(typeof(List<AlbumResponse>), 200)]
+        //public async Task<IActionResult> GetAllGeneros()
+        //{
+        //    var result = await _albumService.GetAllAlbums();
+        //    return Ok(result);
+        //}
 
-            var result = await _albumService.DeleteAlbum(id);
-            return Ok(result);
-        }
+        //[HttpDelete]
+        //[ProducesResponseType(typeof(ArtistaResponse), 200)]
+        //public async Task<IActionResult> DeleteGeneroById(int id)
+        //{
+
+        //    var result = await _albumService.DeleteAlbum(id);
+        //    return Ok(result);
+        //}
 
     }
 }

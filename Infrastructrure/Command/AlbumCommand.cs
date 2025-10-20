@@ -13,12 +13,12 @@ namespace Infrastructrure.Command
 {
     public class AlbumCommand:IAlbumCommand
     {
-        private readonly TemplateContext _context;
-        public AlbumCommand(TemplateContext context)
+        private readonly TaskDbContext _context;
+        public AlbumCommand(TaskDbContext context)
         {
             _context = context;
         }
-
+        /*
         public async Task<Album> CreateAlbum(Album album)
         {
             _context.Albumes.Add(album);
@@ -35,7 +35,7 @@ namespace Infrastructrure.Command
 
         public async Task<Album> UpdateAlbum(AlbumRequest album, int id)
         {
-            Album albumUpdated = await _context.Albumes.FirstOrDefaultAsync(a => a.AlbumId == id);
+            Album albumUpdated = new Album(); //await _context.Albumes.FirstOrDefaultAsync(a => a.AlbumId == id);
             albumUpdated.Nombre= album.Nombre;
             albumUpdated.ArtistaId= album.ArtistaId;
             albumUpdated.GeneroId= album.GeneroId;
@@ -43,5 +43,6 @@ namespace Infrastructrure.Command
             return albumUpdated;
 
         }
+        */
     }
 }

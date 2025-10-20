@@ -10,9 +10,9 @@ namespace Application.Interfaces.IMappers
 {
     public interface IGenericoMapper
     {
-        Task<ArtistaResponse>GetArtistaResponse(Artista artista);
-        Task<List<ArtistaResponse>> GetAllArtistasResponse(List<Artista> artistas);
-        Task<GeneroResponse> GetGeneroResponse(Genero genero);
-        Task<List<GeneroResponse>> GetAllGenerosResponse(List<Genero> generos);
+        //Task<ArtistaResponse>GetArtistaResponse(Artista artista);
+        //Task<List<ArtistaResponse>> GetAllArtistasResponse(List<Artista> artistas);
+        //Task<GeneroResponse> GetGeneroResponse(Genero genero);
+        //Task<List<GeneroResponse>> GetAllGenerosResponse(List<Genero> generos);
     }
 }

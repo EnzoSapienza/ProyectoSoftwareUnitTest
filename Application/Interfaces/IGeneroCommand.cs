@@ -10,8 +10,8 @@ namespace Application.Interfaces
 {
     public interface IGeneroCommand
     {
-        Task<Genero> CreateGenero(Genero genero);
-        Task<Genero> UpdateGenero(GeneroRequest genero,int id);
-        Task<Genero> DeleteGenero(int id);
+        //Task<Genero> CreateGenero(Genero genero);
+        //Task<Genero> UpdateGenero(GeneroRequest genero,int id);
+        //Task<Genero> DeleteGenero(int id);
     }
 }

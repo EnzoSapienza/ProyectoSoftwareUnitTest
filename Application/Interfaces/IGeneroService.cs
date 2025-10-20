@@ -10,10 +10,10 @@ namespace Application.Interfaces
 {
     public interface IGeneroService
     {
-        Task<GeneroResponse> CreateGenero(GeneroRequest request);
-        Task<GeneroResponse> UpdateGenero(GeneroRequest request, int id);
-        Task<GeneroResponse> DeleteGenero(int id);
-        Task<GeneroResponse> GetGeneroById(int id);
-        Task<List<GeneroResponse>> GetAllGeneros();
+        //Task<GeneroResponse> CreateGenero(GeneroRequest request);
+        //Task<GeneroResponse> UpdateGenero(GeneroRequest request, int id);
+        //Task<GeneroResponse> DeleteGenero(int id);
+        //Task<GeneroResponse> GetGeneroById(int id);
+        //Task<List<GeneroResponse>> GetAllGeneros();
     }
 }
