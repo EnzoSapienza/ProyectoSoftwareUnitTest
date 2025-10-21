@@ -11,40 +11,41 @@ namespace Domain.Entities
     public class EventTask
     {
         [Required]
+        [Column("id")]
         [Key]
         public int Id { get; set; }
 
         [Required]
-        [Column("Event_Id")]
+        [Column("event_id")]
         public int EventId { get; set; }
 
         [Required]
-        [Column(TypeName = "varchar(MAX)")]
+        [Column("name", TypeName = "varchar(MAX)")]
         public required string Name { get; set; }
 
         [Required]
-        [Column("Due_Date")]
+        [Column("due_date")]
         public DateOnly DueDate { get; set; }
 
         [Required]
-        [Column(TypeName = "varchar(MAX)")]
+        [Column("status", TypeName = "varchar(MAX)")]
         public required string Status { get; set; }
 
         [Required(AllowEmptyStrings = true)]
-        [Column(TypeName = "varchar(MAX)")]
+        [Column("result", TypeName = "varchar(MAX)")]
         public required string Result { get; set; }
 
         [Required]
-        [Column("Created_At")]
+        [Column("created_at")]
         public DateTime CreatedAt { get; set; }
 
         [Required]
-        [Column("Updated_At")]
+        [Column("updated_at")]
         public DateTime UpdatedAt { get; set; }
 
 
         [Required]
-        [Column("Blueprint_Id")]
+        [Column("blueprint_id")]
         public int BlueprintId { get; set; }
 
         public TaskBlueprint? Blueprint { get; set; }

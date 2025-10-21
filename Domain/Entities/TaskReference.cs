@@ -10,23 +10,23 @@ namespace Domain.Entities
 {
     public class TaskReference
     {
-        [Key]
         [Required]
+        [Column("id")]
+        [Key]
         public int Id { get; set;  }
 
         [Required]
-        [Column("Entity_Id")]
+        [Column("entity_id")]
         public int EntityId { get; set; }
 
         [Required]
-        [Column("Entity_Type", TypeName = "varchar(MAX)")]
+        [Column("entity_type", TypeName = "varchar(MAX)")]
         public required string EntityType { get; set; }
         
         [Required]
-        [Column("Task_Id")]
+        [Column("task_id")]
         public int EventTaskId { get; set; }
 
-        [Required]
-        public EventTask? EventTask { get; set; }
+        public required EventTask EventTask { get; set; }
     }
 }

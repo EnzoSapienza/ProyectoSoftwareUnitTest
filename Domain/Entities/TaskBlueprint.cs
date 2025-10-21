@@ -10,19 +10,20 @@ namespace Domain.Entities
 {
     public class TaskBlueprint
     {
-        [Key]
         [Required]
+        [Column("id")]
+        [Key]
         public int Id { get; set; }
 
         [Required]
-        [Column(TypeName = "varchar(MAX)")]
+        [Column("name", TypeName = "varchar(MAX)")]
         public required string Name { get; set; }
 
         [Required(AllowEmptyStrings = true)]
-        [Column(TypeName = "varchar(MAX)")]
+        [Column("description", TypeName = "varchar(MAX)")]
         public string Description { get; set; }
 
-        [Column("Associated_Service_Id")]
+        [Column("associated_service_id")]
         public int? AssociatedServiceId { get; set; }
 
         public IList<TaskCreationRule>? TaskCreationRules { get; set; }

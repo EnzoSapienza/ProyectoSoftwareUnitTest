@@ -4,6 +4,7 @@ using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -11,9 +12,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructrure.Migrations
 {
     [DbContext(typeof(TaskDbContext))]
-    partial class TemplateContextModelSnapshot : ModelSnapshot
+    [Migration("20251021020403_init")]
+    partial class init
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -26,41 +29,45 @@ namespace Infrastructrure.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("BlueprintId")
                         .HasColumnType("int")
-                        .HasColumnName("Blueprint_Id");
+                        .HasColumnName("blueprint_id");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2")
-                        .HasColumnName("Created_At");
+                        .HasColumnName("created_at");
 
                     b.Property<DateOnly>("DueDate")
                         .HasColumnType("date")
-                        .HasColumnName("Due_Date");
+                        .HasColumnName("due_date");
 
                     b.Property<int>("EventId")
                         .HasColumnType("int")
-                        .HasColumnName("Event_Id");
+                        .HasColumnName("event_id");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("varchar(MAX)");
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("name");
 
                     b.Property<string>("Result")
                         .IsRequired()
-                        .HasColumnType("varchar(MAX)");
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("result");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("varchar(MAX)");
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("status");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2")
-                        .HasColumnName("Updated_At");
+                        .HasColumnName("updated_at");
 
                     b.HasKey("Id");
 
@@ -73,21 +80,24 @@ namespace Infrastructrure.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("AssociatedServiceId")
                         .HasColumnType("int")
-                        .HasColumnName("Associated_Service_Id");
+                        .HasColumnName("associated_service_id");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("varchar(MAX)");
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("description");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("varchar(MAX)");
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("name");
 
                     b.HasKey("Id");
 
@@ -98,31 +108,32 @@ namespace Infrastructrure.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("DaysBeforeEvent")
                         .HasColumnType("int")
-                        .HasColumnName("Days_Before_Event");
+                        .HasColumnName("days_before_event");
 
                     b.Property<int>("TaskBlueprintId")
                         .HasColumnType("int")
-                        .HasColumnName("Task_Blueprint_Id");
+                        .HasColumnName("task_blueprint_id");
 
                     b.Property<string>("TaskNameTemplate")
                         .HasColumnType("varchar(MAX)")
-                        .HasColumnName("Task_Name_Template");
+                        .HasColumnName("task_name_template");
 
                     b.Property<string>("TriggerType")
                         .IsRequired()
                         .HasColumnType("varchar(MAX)")
-                        .HasColumnName("Trigger_Type");
+                        .HasColumnName("trigger_type");
 
                     b.Property<string>("TriggerValue")
                         .IsRequired()
                         .HasColumnType("varchar(MAX)")
-                        .HasColumnName("Trigger_Value");
+                        .HasColumnName("trigger_value");
 
                     b.HasKey("Id");
 
@@ -135,22 +146,23 @@ namespace Infrastructrure.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("id");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("EntityId")
                         .HasColumnType("int")
-                        .HasColumnName("Entity_Id");
+                        .HasColumnName("entity_id");
 
                     b.Property<string>("EntityType")
                         .IsRequired()
                         .HasColumnType("varchar(MAX)")
-                        .HasColumnName("Entity_Type");
+                        .HasColumnName("entity_type");
 
                     b.Property<int>("EventTaskId")
                         .HasColumnType("int")
-                        .HasColumnName("Task_Id");
+                        .HasColumnName("task_id");
 
                     b.HasKey("Id");
 

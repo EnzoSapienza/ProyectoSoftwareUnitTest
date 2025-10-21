@@ -10,27 +10,28 @@ namespace Domain.Entities
 {
     public class TaskCreationRule
     {
-        [Key]
         [Required]
+        [Column("id")]
+        [Key]
         public int Id { get; set; }
 
         [Required]
-        [Column("Trigger_Type", TypeName = "varchar(MAX)")]
+        [Column("trigger_type", TypeName = "varchar(MAX)")]
         public required string TriggerType { get; set; }
 
         [Required]
-        [Column("Trigger_Value", TypeName = "varchar(MAX)")]
+        [Column("trigger_value", TypeName = "varchar(MAX)")]
         public required string TriggerValue { get; set; }
 
         [Required]
-        [Column("Days_Before_Event")]
+        [Column("days_before_event")]
         public int DaysBeforeEvent { get; set; }
 
-        [Column("Task_Name_Template", TypeName = "varchar(MAX)")]
+        [Column("task_name_template", TypeName = "varchar(MAX)")]
         public string? TaskNameTemplate { get; set; }
 
         [Required]
-        [Column("Task_Blueprint_Id")]
+        [Column("task_blueprint_id")]
         public int TaskBlueprintId { get; set; }
 
         public TaskBlueprint? TaskBlueprint { get; set; }
