@@ -1,6 +1,7 @@
 using Application.Interfaces;
 using Application.Interfaces.IMappers;
 using Application.Mappers;
+using Application.Services;
 using Application.UseCases;
 using Infrastructrure.Command;
 using Infrastructrure.Persistence;
@@ -27,6 +28,10 @@ builder.Services.AddScoped<IAlbumCommand, AlbumCommand>();
 builder.Services.AddScoped<IAlbumQuery, AlbumQuery>();
 builder.Services.AddScoped<IAlbumService, AlbumService>();
 builder.Services.AddScoped<IAlbumMapper, AlbumMapper>();
+
+builder.Services.AddScoped<IEventTaskCommand, EventTaskCommand>();
+builder.Services.AddScoped<IEventTaskQuery, EventTaskQuery>();
+builder.Services.AddScoped<IEventTaskService, EventTaskService>();
 
 // -------------------- CORS --------------------
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
