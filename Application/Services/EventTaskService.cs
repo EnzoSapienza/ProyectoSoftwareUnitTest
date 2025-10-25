@@ -99,7 +99,7 @@ namespace Application.Services
                 EventId = eventTask.EventId,
                 BlueprintId = eventTask.BlueprintId,
                 Name = eventTask.Name,
-                DueDate = eventTask.DueDate,
+                DueDate = eventTask.DueDate.ToDateTime(TimeOnly.MinValue),
                 Status = eventTask.Status,
                 CreatedAt = eventTask.CreatedAt,
                 UpdatedAt = eventTask.UpdatedAt,
