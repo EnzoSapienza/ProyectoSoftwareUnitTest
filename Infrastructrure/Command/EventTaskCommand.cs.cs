@@ -21,6 +21,14 @@ namespace Infrastructrure.Command
             _context = context;
         }
 
+        public async Task InsertEventTask(EventTask eventTask)
+        {
+            _context.EventTasks.Add(eventTask);
+
+            await _context.SaveChangesAsync();
+        }
+
+
         public async Task<EventTaskResponse> Update(int id, EventTaskUpdate dto)
         {
             var entity = await _context.EventTasks.FirstOrDefaultAsync(e => e.Id == id);

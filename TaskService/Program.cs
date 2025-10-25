@@ -7,6 +7,8 @@ using Infrastructrure.Command;
 using Infrastructrure.Persistence;
 using Infrastructrure.Query;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Any;
+using Microsoft.OpenApi.Models;
 using Template.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -57,6 +59,18 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+//Para que Swagger entienda DateOnly como un string con formato date
+builder.Services.AddSwaggerGen(options =>
+{
+    options.MapType<DateOnly>(() => new OpenApiSchema
+    {
+        Type = "string",
+        Format = "date",
+        Example = new OpenApiString(DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd"))
+    });
+});
+
 
 var connectionString = builder.Configuration["ConnectionString"];
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));

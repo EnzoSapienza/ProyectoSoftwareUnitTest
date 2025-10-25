@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Domain.Entities;
 
 namespace Infrastructrure.Query
 {
@@ -40,5 +41,14 @@ namespace Infrastructrure.Query
                 CreatedAt = entity.CreatedAt
             };
         }
+
+        public EventTask? GetEventTaskById(int id)
+        {
+            var query = _context.EventTasks
+                .FirstOrDefault(et => et.Id == id);
+            //Por el momento no se incluyen las relaciones con BluePrint 
+            return query;
+        }
+
     }
 }
