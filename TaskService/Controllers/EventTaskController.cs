@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace TaskService.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
     public class EventTaskController : Controller
     {
         private readonly IEventTaskService _service;
