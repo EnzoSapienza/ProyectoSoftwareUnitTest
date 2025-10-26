@@ -1,14 +1,15 @@
-﻿using Infrastructrure.Persistence;
+﻿using Application.DTOs.Request;
+using Application.DTOs.Response;
+using Application.Interfaces;
+using Domain.Entities;
+using Infrastructrure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Domain.Entities;
-using Application.DTOs.Request;
-using Application.DTOs.Response;
-using Microsoft.EntityFrameworkCore;
-using Application.Interfaces;
 
 namespace Infrastructrure.Command
 {
@@ -21,7 +22,7 @@ namespace Infrastructrure.Command
             _context = context;
         }
 
-        public async Task InsertEventTask(EventTask eventTask)
+        public async Task InsertEventTask(Domain.Entities.EventTask eventTask)
         {
             _context.EventTasks.Add(eventTask);
 
@@ -38,7 +39,7 @@ namespace Infrastructrure.Command
             // Actualizo los campos permitidos
             entity.Name = dto.Name ?? entity.Name;
             if (dto.DueDate.HasValue)
-                entity.DueDate = DateOnly.FromDateTime(dto.DueDate.Value);
+                entity.DueDate = dto.DueDate.Value;
             entity.Status = dto.Status ?? entity.Status;
             entity.Result = dto.Result ?? entity.Result;
             entity.UpdatedAt = DateTime.UtcNow;
@@ -49,11 +50,14 @@ namespace Infrastructrure.Command
             return new EventTaskResponse
             {
                 Id = entity.Id,
+                EventId = entity.EventId,
+                BlueprintId = entity.BlueprintId,
                 Name = entity.Name,
-                DueDate = entity.DueDate.ToDateTime(TimeOnly.MinValue),
+                DueDate = entity.DueDate,
                 Status = entity.Status,
                 Result = entity.Result,
-                CreatedAt = entity.CreatedAt
+                CreatedAt = entity.CreatedAt,
+                UpdatedAt = entity.UpdatedAt
             };
         }
     }

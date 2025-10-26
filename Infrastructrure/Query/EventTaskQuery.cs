@@ -34,11 +34,14 @@ namespace Infrastructrure.Query
             return new EventTaskResponse
             {
                 Id = entity.Id,
+                EventId = entity.EventId,
+                BlueprintId = entity.BlueprintId,
                 Name = entity.Name,
-                DueDate = entity.DueDate.ToDateTime(TimeOnly.MinValue),
+                DueDate = entity.DueDate,
                 Status = entity.Status,
                 Result = entity.Result,
-                CreatedAt = entity.CreatedAt
+                CreatedAt = entity.CreatedAt,
+                UpdatedAt = entity.UpdatedAt
             };
         }
 
