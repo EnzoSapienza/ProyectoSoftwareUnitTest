@@ -84,6 +84,7 @@ namespace Application.Services
         {
             return new CreateEventTaskResponse
             {
+                Id = eventTask.Id,                      
                 EventId = eventTask.EventId,
                 BlueprintId = eventTask.BlueprintId,
                 Name = eventTask.Name,
