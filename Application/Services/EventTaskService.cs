@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Domain.Entities;
+using Application.Interfaces.IMappers;
 
 namespace Application.Services
 {
@@ -16,11 +17,13 @@ namespace Application.Services
     {
         private readonly IEventTaskCommand _command;
         private readonly IEventTaskQuery _query;
+        private readonly IEventTaskMapper _mapper;
 
-        public EventTaskService(IEventTaskCommand command, IEventTaskQuery query)
+        public EventTaskService(IEventTaskCommand command, IEventTaskQuery query, IEventTaskMapper mapper)
         {
             _command = command;
             _query = query;
+            _mapper = mapper;
         }
 
         public async Task<CreateEventTaskResponse> CreateEventTask(EventTaskRequest request)
@@ -35,21 +38,11 @@ namespace Application.Services
             //Evento no existe
             //TaskBlueprint no existe
 
-            var eventTask = new EventTask
-            {
-                EventId = request.EventId,
-                BlueprintId = request.BlueprintId,
-                Name = request.Name,
-                DueDate = request.DueDate,
-                Status = request.Status,
-                Result = request.Result,
-                CreatedAt = DateTime.Now,
-                UpdatedAt = DateTime.Now
-            };
+            var eventTask = await this._mapper.GetEventTaskEntity(request);
 
             await this._command.InsertEventTask(eventTask);
 
-            return DTOCreateResponse(eventTask);
+            return await this._mapper.GetCreateEventTaskResponse(eventTask);
         }
 
         public async Task<EventTaskResponse> GetEventTaskById(int id)
@@ -62,7 +55,7 @@ namespace Application.Services
             if (eventTask == null)
                 throw new ExceptionNotFound("Tarea del evento no encontrada");
 
-            var response = DTOResponse(eventTask);
+            var response = await this._mapper.GetEventTaskResponse(eventTask);
 
             return response;
         }
@@ -78,34 +71,6 @@ namespace Application.Services
             // Actualizar usando el Command
             var updated = await _command.Update(id, dto);
             return updated;
-        }
-
-        public CreateEventTaskResponse DTOCreateResponse(EventTask eventTask)
-        {
-            return new CreateEventTaskResponse
-            {
-                Id = eventTask.Id,                      
-                EventId = eventTask.EventId,
-                BlueprintId = eventTask.BlueprintId,
-                Name = eventTask.Name,
-                DueDate = eventTask.DueDate
-            };
-        }
-
-        public EventTaskResponse DTOResponse(EventTask eventTask)
-        {
-            return new EventTaskResponse
-            {
-                Id = eventTask.Id,
-                EventId = eventTask.EventId,
-                BlueprintId = eventTask.BlueprintId,
-                Name = eventTask.Name,
-                DueDate = eventTask.DueDate,
-                Status = eventTask.Status,
-                CreatedAt = eventTask.CreatedAt,
-                UpdatedAt = eventTask.UpdatedAt,
-                Result = eventTask.Result
-            };
         }
     }
 }
