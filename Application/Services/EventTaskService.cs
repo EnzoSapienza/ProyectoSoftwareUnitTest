@@ -66,7 +66,7 @@ namespace Application.Services
             // Primero verificar si existe
             var existing = await _query.GetById(id);
             if (existing == null)
-                throw new KeyNotFoundException($"EventTask with id {id} not found.");
+                throw new KeyNotFoundException($"Tarea {id} no encontrada.");
 
             // Actualizar usando el Command
             var updated = await _command.Update(id, dto);

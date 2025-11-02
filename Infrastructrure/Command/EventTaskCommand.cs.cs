@@ -34,7 +34,7 @@ namespace Infrastructrure.Command
         {
             var entity = await _context.EventTasks.FirstOrDefaultAsync(e => e.Id == id);
             if (entity == null)
-                throw new KeyNotFoundException($"EventTask with id {id} not found.");
+                throw new KeyNotFoundException($"Tarea {id} no encontrada.");
 
             // Actualizo los campos permitidos
             entity.Name = dto.Name ?? entity.Name;
