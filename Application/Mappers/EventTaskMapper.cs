@@ -39,19 +39,36 @@ namespace Application.Mappers
             };
         }
 
-        public async Task<EventTaskResponse> GetEventTaskResponse(EventTask enitity)
+        public async Task<EventTaskResponse> GetEventTaskResponse(EventTask entity)
         {
             return new EventTaskResponse
             {
-                Id = enitity.Id,
-                EventId = enitity.EventId,
-                BlueprintId = enitity.BlueprintId,
-                Name = enitity.Name,
-                DueDate = enitity.DueDate,
-                Status = enitity.Status,
-                CreatedAt = enitity.CreatedAt,
-                UpdatedAt = enitity.UpdatedAt,
-                Result = enitity.Result
+                Id = entity.Id,
+                EventId = entity.EventId,
+                BlueprintId = entity.BlueprintId,
+                Name = entity.Name,
+                DueDate = entity.DueDate,
+                Status = entity.Status,
+                Result = entity.Result,
+                CreatedAt = entity.CreatedAt,
+                UpdatedAt = entity.UpdatedAt,
+
+                // incluir Blueprint y TaskReferences
+                Blueprint = entity.Blueprint is null ? null : new TaskBlueprintResponse
+                {
+                    Id = entity.Blueprint.Id,
+                    Name = entity.Blueprint.Name,
+                    Description = entity.Blueprint.Description,
+                    AssociatedServiceId = entity.Blueprint.AssociatedServiceId
+                },
+
+                TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
+                {
+                    Id = tr.Id,
+                    EntityId = tr.EntityId,
+                    EntityType = tr.EntityType,
+                    EventTaskId = tr.EventTaskId
+                }).ToList()
             };
         }
     }

@@ -17,5 +17,9 @@ namespace Application.DTOs.Response
         public string Result { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+
+        //Campos extra para que el DTO muestr toda la info
+        public TaskBlueprintResponse? Blueprint { get; set; }
+        public IList<TaskReferenceResponse>? TaskReferences { get; set; }
     }
 }

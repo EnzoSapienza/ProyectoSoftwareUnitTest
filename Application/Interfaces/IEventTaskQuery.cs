@@ -12,6 +12,6 @@ namespace Application.Interfaces
     {
         Task<EventTaskResponse?> GetById(int id);
 
-        EventTask? GetEventTaskById(int id);
+        Task<EventTask?> GetEventTaskById(int id);
     }
 }

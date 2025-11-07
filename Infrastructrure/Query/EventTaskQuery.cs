@@ -25,6 +25,8 @@ namespace Infrastructrure.Query
         public async Task<EventTaskResponse?> GetById(int id)
         {
             var entity = await _context.EventTasks
+                .Include(e => e.Blueprint)
+                .Include(e => e.TaskReferences)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == id);
 
@@ -41,15 +43,31 @@ namespace Infrastructrure.Query
                 Status = entity.Status,
                 Result = entity.Result,
                 CreatedAt = entity.CreatedAt,
-                UpdatedAt = entity.UpdatedAt
+                UpdatedAt = entity.UpdatedAt,
+                Blueprint = entity.Blueprint is null ? null : new TaskBlueprintResponse
+                {
+                    Id = entity.Blueprint.Id,
+                    Name = entity.Blueprint.Name,
+                    Description = entity.Blueprint.Description,
+                    AssociatedServiceId = entity.Blueprint.AssociatedServiceId
+                },
+                TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
+                {
+                    Id = tr.Id,
+                    EntityId = tr.EntityId,
+                    EntityType = tr.EntityType,
+                    EventTaskId = tr.EventTaskId
+                }).ToList()
             };
         }
 
-        public EventTask? GetEventTaskById(int id)
+        public async Task<EventTask?> GetEventTaskById(int id)
         {
-            var query = _context.EventTasks
-                .FirstOrDefault(et => et.Id == id);
-            //Por el momento no se incluyen las relaciones con BluePrint 
+            var query = await _context.EventTasks
+                .Include(et => et.Blueprint)           // Incluir Blueprint
+                .Include(et => et.TaskReferences)      // Incluir TaskReferences
+                .FirstOrDefaultAsync(et => et.Id == id); // Usamos FirstOrDefaultAsync para hacerlo asíncrono
+
             return query;
         }
 

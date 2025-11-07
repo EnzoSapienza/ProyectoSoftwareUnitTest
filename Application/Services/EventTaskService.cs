@@ -49,8 +49,8 @@ namespace Application.Services
         {
             if (id <= 0)
                 throw new ExceptionBadRequest("El Id debe ser un valor positivo");
-
-            var eventTask = _query.GetEventTaskById(id);
+        
+            var eventTask = await _query.GetEventTaskById(id);
 
             if (eventTask == null)
                 throw new ExceptionNotFound("Tarea del evento no encontrada");

@@ -35,6 +35,10 @@ builder.Services.AddScoped<IEventTaskCommand, EventTaskCommand>();
 builder.Services.AddScoped<IEventTaskQuery, EventTaskQuery>();
 builder.Services.AddScoped<IEventTaskService, EventTaskService>();
 
+builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
+
+
+
 // -------------------- CORS --------------------
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 
