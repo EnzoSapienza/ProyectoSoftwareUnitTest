@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructrure.Migrations
 {
     [DbContext(typeof(TaskDbContext))]
-    [Migration("20251021020403_init")]
-    partial class init
+    [Migration("20251107194244_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -34,7 +34,7 @@ namespace Infrastructrure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BlueprintId")
+                    b.Property<int?>("BlueprintId")
                         .HasColumnType("int")
                         .HasColumnName("blueprint_id");
 
@@ -42,8 +42,13 @@ namespace Infrastructrure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("created_at");
 
-                    b.Property<DateOnly>("DueDate")
-                        .HasColumnType("date")
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime2")
                         .HasColumnName("due_date");
 
                     b.Property<int>("EventId")
@@ -55,6 +60,18 @@ namespace Infrastructrure.Migrations
                         .HasColumnType("varchar(MAX)")
                         .HasColumnName("name");
 
+                    b.Property<Guid>("OrganizerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("organizer_id");
+
+                    b.Property<string>("ReferenceEntityId")
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("reference_entity_id");
+
+                    b.Property<string>("ReferenceEntityType")
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("reference_entity_type");
+
                     b.Property<string>("Result")
                         .IsRequired()
                         .HasColumnType("varchar(MAX)")
@@ -62,6 +79,7 @@ namespace Infrastructrure.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("varchar(MAX)")
                         .HasColumnName("status");
 
@@ -85,9 +103,9 @@ namespace Infrastructrure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AssociatedServiceId")
+                    b.Property<int>("DaysBeforeEvent")
                         .HasColumnType("int")
-                        .HasColumnName("associated_service_id");
+                        .HasColumnName("days_before_event");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -99,47 +117,18 @@ namespace Infrastructrure.Migrations
                         .HasColumnType("varchar(MAX)")
                         .HasColumnName("name");
 
+                    b.Property<string>("blueprint_type")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("nvarchar(21)");
+
                     b.HasKey("Id");
 
                     b.ToTable("TaskBlueprint", (string)null);
-                });
 
-            modelBuilder.Entity("Domain.Entities.TaskCreationRule", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id");
+                    b.HasDiscriminator<string>("blueprint_type").HasValue("TaskBlueprint");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("DaysBeforeEvent")
-                        .HasColumnType("int")
-                        .HasColumnName("days_before_event");
-
-                    b.Property<int>("TaskBlueprintId")
-                        .HasColumnType("int")
-                        .HasColumnName("task_blueprint_id");
-
-                    b.Property<string>("TaskNameTemplate")
-                        .HasColumnType("varchar(MAX)")
-                        .HasColumnName("task_name_template");
-
-                    b.Property<string>("TriggerType")
-                        .IsRequired()
-                        .HasColumnType("varchar(MAX)")
-                        .HasColumnName("trigger_type");
-
-                    b.Property<string>("TriggerValue")
-                        .IsRequired()
-                        .HasColumnType("varchar(MAX)")
-                        .HasColumnName("trigger_value");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TaskBlueprintId");
-
-                    b.ToTable("TaskCreationRule", (string)null);
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("Domain.Entities.TaskReference", b =>
@@ -171,26 +160,35 @@ namespace Infrastructrure.Migrations
                     b.ToTable("Task_Reference", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.EventBlueprint", b =>
+                {
+                    b.HasBaseType("Domain.Entities.TaskBlueprint");
+
+                    b.Property<int>("AssociatedTypeId")
+                        .HasColumnType("int")
+                        .HasColumnName("associated_type_id");
+
+                    b.HasDiscriminator().HasValue("event_blueprint");
+                });
+
+            modelBuilder.Entity("Domain.Entities.ServiceBlueprint", b =>
+                {
+                    b.HasBaseType("Domain.Entities.TaskBlueprint");
+
+                    b.Property<int>("AssociatedServiceId")
+                        .HasColumnType("int")
+                        .HasColumnName("associated_service_id");
+
+                    b.HasDiscriminator().HasValue("service_blueprint");
+                });
+
             modelBuilder.Entity("Domain.Entities.EventTask", b =>
                 {
                     b.HasOne("Domain.Entities.TaskBlueprint", "Blueprint")
                         .WithMany("EventTasks")
-                        .HasForeignKey("BlueprintId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BlueprintId");
 
                     b.Navigation("Blueprint");
-                });
-
-            modelBuilder.Entity("Domain.Entities.TaskCreationRule", b =>
-                {
-                    b.HasOne("Domain.Entities.TaskBlueprint", "TaskBlueprint")
-                        .WithMany("TaskCreationRules")
-                        .HasForeignKey("TaskBlueprintId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TaskBlueprint");
                 });
 
             modelBuilder.Entity("Domain.Entities.TaskReference", b =>
@@ -212,8 +210,6 @@ namespace Infrastructrure.Migrations
             modelBuilder.Entity("Domain.Entities.TaskBlueprint", b =>
                 {
                     b.Navigation("EventTasks");
-
-                    b.Navigation("TaskCreationRules");
                 });
 #pragma warning restore 612, 618
         }

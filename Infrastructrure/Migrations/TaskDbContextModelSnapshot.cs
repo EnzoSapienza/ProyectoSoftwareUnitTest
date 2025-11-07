@@ -57,8 +57,8 @@ namespace Infrastructrure.Migrations
                         .HasColumnType("varchar(MAX)")
                         .HasColumnName("name");
 
-                    b.Property<int>("OrganizerId")
-                        .HasColumnType("int")
+                    b.Property<Guid>("OrganizerId")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("organizer_id");
 
                     b.Property<string>("ReferenceEntityId")
