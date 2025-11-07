@@ -1,7 +1,6 @@
 using Application.Interfaces;
 using Application.Interfaces.IMappers;
 using Application.Mappers;
-using Application.Services;
 using Application.UseCases;
 using Infrastructrure.Command;
 using Infrastructrure.Persistence;
@@ -9,31 +8,18 @@ using Infrastructrure.Query;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+using System.Text.Json.Serialization;
 using Template.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-// Add services to the container.
-
-builder.Services.AddScoped<IGenericoMapper, GenericoMapper>();
-
-builder.Services.AddScoped<IGeneroCommand, GeneroCommand>();
-builder.Services.AddScoped<IGeneroQuery, GeneroQuery>();
-builder.Services.AddScoped<IGeneroService, GeneroService>();
-
-builder.Services.AddScoped<IArtistaCommand, ArtistaCommand>();
-builder.Services.AddScoped<IArtistaQuery, ArtistaQuery>();
-builder.Services.AddScoped<IArtistaService, ArtistaService>();
-
-builder.Services.AddScoped<IAlbumCommand, AlbumCommand>();
-builder.Services.AddScoped<IAlbumQuery, AlbumQuery>();
-builder.Services.AddScoped<IAlbumService, AlbumService>();
-builder.Services.AddScoped<IAlbumMapper, AlbumMapper>();
+// Add dependencies to the container.
 
 builder.Services.AddScoped<IEventTaskCommand, EventTaskCommand>();
 builder.Services.AddScoped<IEventTaskQuery, EventTaskQuery>();
 builder.Services.AddScoped<IEventTaskService, EventTaskService>();
+builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
 
 // -------------------- CORS --------------------
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
@@ -56,7 +42,9 @@ builder.Services.AddCors(options =>
                       });
 });
 
-builder.Services.AddControllers();
+builder.Services.AddControllers() // Adding Enum convertion
+    .AddJsonOptions(opt => opt.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

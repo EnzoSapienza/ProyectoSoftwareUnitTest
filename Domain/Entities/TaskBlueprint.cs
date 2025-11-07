@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Domain.Enums;
 
 namespace Domain.Entities
 {
-    public class TaskBlueprint
+    public abstract class TaskBlueprint
     {
         [Required]
         [Column("id")]
@@ -21,12 +17,12 @@ namespace Domain.Entities
 
         [Required(AllowEmptyStrings = true)]
         [Column("description", TypeName = "varchar(MAX)")]
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
-        [Column("associated_service_id")]
-        public int? AssociatedServiceId { get; set; }
+        [Required]
+        [Column("days_before_event")]
+        public int DaysBeforeEvent { get; set; }
 
-        public IList<TaskCreationRule>? TaskCreationRules { get; set; }
         public IList<EventTask>? EventTasks { get; set; }
     }
 }

@@ -2,16 +2,9 @@
 using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
-using Application.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.Entities;
 using Application.Interfaces.IMappers;
 
-namespace Application.Services
+namespace Application.UseCases
 {
     public class EventTaskService : IEventTaskService
     {
@@ -28,20 +21,13 @@ namespace Application.Services
 
         public async Task<CreateEventTaskResponse> CreateEventTask(EventTaskRequest request)
         {
-            if (request == null)
-                throw new ExceptionBadRequest("La Tarea no puede ser nula");
-
-            if (request.DueDate < DateOnly.FromDateTime(DateTime.Now))
+            if (request.DueDate < DateTime.Now)
                 throw new ExceptionBadRequest("La fecha de vencimiento no puede ser en el pasado");
 
-            //Validaciones de negocio a implementar ?
-            //Evento no existe
-            //TaskBlueprint no existe
+            // TODO: Implementar comprobación de si existe el evento del EventId
 
             var eventTask = await this._mapper.GetEventTaskEntity(request);
-
             await this._command.InsertEventTask(eventTask);
-
             return await this._mapper.GetCreateEventTaskResponse(eventTask);
         }
 
@@ -50,27 +36,26 @@ namespace Application.Services
             if (id <= 0)
                 throw new ExceptionBadRequest("El Id debe ser un valor positivo");
 
-            var eventTask = _query.GetEventTaskById(id);
-
+            var eventTask = await _query.GetEventTaskById(id);
             if (eventTask == null)
                 throw new ExceptionNotFound("Tarea del evento no encontrada");
 
-            var response = await this._mapper.GetEventTaskResponse(eventTask);
-
-            return response;
+            return await this._mapper.GetEventTaskResponse(eventTask);
         }
-
 
         public async Task<EventTaskResponse> Update(int id, EventTaskUpdate dto)
         {
             // Primero verificar si existe
-            var existing = await _query.GetById(id);
-            if (existing == null)
+            var entity = await _query.GetById(id);
+            if (entity == null)
                 throw new KeyNotFoundException($"Tarea {id} no encontrada.");
 
+            entity = await this._mapper.UpdateEventTask(entity, dto);
+
             // Actualizar usando el Command
-            var updated = await _command.Update(id, dto);
-            return updated;
+            await _command.Update(entity);
+
+            return await this._mapper.GetEventTaskResponse(entity);
         }
     }
 }

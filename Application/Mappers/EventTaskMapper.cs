@@ -2,11 +2,7 @@
 using Application.DTOs.Response;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Domain.Enums;
 
 namespace Application.Mappers
 {
@@ -17,11 +13,11 @@ namespace Application.Mappers
             return new EventTask
             {
                 EventId = request.EventId,
-                BlueprintId = request.BlueprintId,
+                OrganizerId = 0,
                 Name = request.Name,
                 DueDate = request.DueDate,
-                Status = request.Status,
-                Result = request.Result,
+                Status = StatusEnum.Pendiente,
+                Result = string.Empty,
                 CreatedAt = DateTime.Now,
                 UpdatedAt = DateTime.Now
             };
@@ -33,25 +29,53 @@ namespace Application.Mappers
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
-                BlueprintId = entity.BlueprintId,
                 Name = entity.Name,
+                Description = entity.Description,
                 DueDate = entity.DueDate
             };
         }
 
-        public async Task<EventTaskResponse> GetEventTaskResponse(EventTask enitity)
+        public async Task<EventTaskResponse> GetEventTaskResponse(EventTask entity)
         {
             return new EventTaskResponse
             {
-                Id = enitity.Id,
-                EventId = enitity.EventId,
-                BlueprintId = enitity.BlueprintId,
-                Name = enitity.Name,
-                DueDate = enitity.DueDate,
-                Status = enitity.Status,
-                CreatedAt = enitity.CreatedAt,
-                UpdatedAt = enitity.UpdatedAt,
-                Result = enitity.Result
+                Id = entity.Id,
+                EventId = entity.EventId,
+                BlueprintId = entity.BlueprintId,
+                Name = entity.Name,
+                Description = entity.Description,
+                DueDate = entity.DueDate,
+                Status = entity.Status,
+                Result = entity.Result,
+                CreatedAt = entity.CreatedAt,
+                UpdatedAt = entity.UpdatedAt
+            };
+        }
+
+        public async Task<EventTask> UpdateEventTask(EventTask entity, EventTaskUpdate dto)
+        {
+            entity.Name = dto.Name ?? entity.Name;
+            entity.DueDate = dto.DueDate ?? entity.DueDate;
+            entity.Status = dto.Status ?? entity.Status;
+            entity.Result = dto.Result ?? entity.Result;
+            entity.UpdatedAt = DateTime.UtcNow;
+
+            return entity;
+        }
+
+        public async Task<EventTask> GetFromBlueprint(TaskBlueprint blueprint, int eventId, DateTime eventDate)
+        {
+            return new EventTask
+            {
+                OrganizerId = 0,
+                EventId = eventId,
+                Name = blueprint.Name,
+                Description = blueprint.Description,
+                DueDate = eventDate.AddDays(-blueprint.DaysBeforeEvent),
+                Status = StatusEnum.Pendiente,
+                Result = string.Empty,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
             };
         }
     }
