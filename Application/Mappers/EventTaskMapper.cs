@@ -8,12 +8,12 @@ namespace Application.Mappers
 {
     public class EventTaskMapper : IEventTaskMapper
     {
-        public async Task<EventTask> GetEventTaskEntity(EventTaskRequest request)
+        public async Task<EventTask> GetEventTaskEntity(Guid organizerId,EventTaskRequest request)
         {
             return new EventTask
             {
                 EventId = request.EventId,
-                OrganizerId = 0,
+                OrganizerId = organizerId,
                 Name = request.Name,
                 DueDate = request.DueDate,
                 Status = StatusEnum.Pendiente,
@@ -63,12 +63,13 @@ namespace Application.Mappers
             return entity;
         }
 
-        public async Task<EventTask> GetFromBlueprint(TaskBlueprint blueprint, int eventId, DateTime eventDate)
+        public async Task<EventTask> GetFromBlueprint(TaskBlueprint blueprint, int eventId, DateTime eventDate, Guid organizerId)
         {
             return new EventTask
             {
-                OrganizerId = 0,
+                OrganizerId = organizerId,
                 EventId = eventId,
+                BlueprintId = blueprint.Id,
                 Name = blueprint.Name,
                 Description = blueprint.Description,
                 DueDate = eventDate.AddDays(-blueprint.DaysBeforeEvent),

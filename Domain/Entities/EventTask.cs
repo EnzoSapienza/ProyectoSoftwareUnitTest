@@ -14,7 +14,7 @@ namespace Domain.Entities
 
         [Required]
         [Column("organizer_id")]
-        public required int OrganizerId { get; set; }
+        public required Guid OrganizerId { get; set; }
 
         [Required]
         [Column("event_id")]

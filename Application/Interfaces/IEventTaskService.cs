@@ -5,7 +5,7 @@ namespace Application.Interfaces
 {
     public interface IEventTaskService
     {
-        Task<CreateEventTaskResponse> CreateEventTask(EventTaskRequest request);
+        Task<CreateEventTaskResponse> CreateEventTask(Guid organizerId, EventTaskRequest request);
 
         Task<EventTaskResponse> GetEventTaskById(int id);
 

@@ -1,44 +1,45 @@
 ﻿using Application.DTOs.Request;
 using Application.DTOs.Response;
-using Application.Exceptions;
 using Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace TaskService.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
-    public class EventTaskController : Controller
+    [Route("api/[controller]")]
+    [Authorize]
+    public class EventTaskController : ControllerBase
     {
         private readonly IEventTaskService _service;
+        private readonly IJwtService _jwt;
 
-        public EventTaskController(IEventTaskService service)
+        public EventTaskController(IEventTaskService service, IJwtService jwt)
         {
             _service = service;
+            _jwt = jwt;
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateEventTask([FromBody] EventTaskRequest request)
+        public async Task<ActionResult<CreateEventTaskResponse>> CreateEventTask([FromBody] EventTaskRequest request)
         {
-            var result = await this._service.CreateEventTask(request);
-            return new JsonResult(result) { StatusCode = 201 };
+            var organizerId = _jwt.GetUserIdFromToken();
+            var result = await _service.CreateEventTask(organizerId, request);
+            return CreatedAtAction(nameof(GetEventTaskById), new { id = result.Id }, result);
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetEventTaskById(int id)
+        public async Task<ActionResult<EventTaskResponse>> GetEventTaskById(int id)
         {
-            var result = await this._service.GetEventTaskById(id);
-            return new JsonResult(result) { StatusCode = 200 };
+            var result = await _service.GetEventTaskById(id);
+            return Ok(result);
         }
-
 
         [HttpPut("{id}")]
         public async Task<ActionResult<EventTaskResponse>> UpdateEventTask(int id, [FromBody] EventTaskUpdate dto)
         {
-
             var result = await _service.Update(id, dto);
             return Ok(result);
-
         }
     }
 }

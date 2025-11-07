@@ -10,8 +10,7 @@ namespace Application.Interfaces
 {
     public interface IBlueprintService
     {
-        Task<IList<EventTaskResponse>> CreateByService(TaskByServiceRequest request);
-
-        Task<IList<EventTaskResponse>> CreateByEventType(TaskByTypeRequest request);
+        Task<IList<EventTaskResponse>> CreateByService(Guid organizerId, TaskByServiceRequest request);
+        Task<IList<EventTaskResponse>> CreateByEventType(Guid organizerId, TaskByTypeRequest request);
     }
 }

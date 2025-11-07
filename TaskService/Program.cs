@@ -5,21 +5,26 @@ using Application.UseCases;
 using Infrastructrure.Command;
 using Infrastructrure.Persistence;
 using Infrastructrure.Query;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+using System.Text;
 using System.Text.Json.Serialization;
 using Template.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 // Add dependencies to the container.
-
 builder.Services.AddScoped<IEventTaskCommand, EventTaskCommand>();
 builder.Services.AddScoped<IEventTaskQuery, EventTaskQuery>();
 builder.Services.AddScoped<IEventTaskService, EventTaskService>();
 builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
+
+// Blueprints
+builder.Services.AddScoped<IBlueprintService, BlueprintService>();
+builder.Services.AddScoped<IBlueprintQuery, BlueprintQuery>();
 
 // -------------------- CORS --------------------
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
@@ -42,6 +47,7 @@ builder.Services.AddCors(options =>
                       });
 });
 
+builder.Services.AddHttpContextAccessor(); 
 builder.Services.AddControllers() // Adding Enum convertion
     .AddJsonOptions(opt => opt.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
@@ -63,29 +69,31 @@ builder.Services.AddSwaggerGen(options =>
 var connectionString = builder.Configuration["ConnectionString"];
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));
 
-// -------------------- JWT Placeholder --------------------
-// Cuando tengamos el microservicio de usuarios, descomentar y configurar JWT
-// var jwtSecretKey = builder.Configuration["Jwt:secretKey"];
-// var key = Encoding.UTF8.GetBytes(jwtSecretKey);
-// builder.Services.AddAuthentication(options =>
-// {
-//     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-//     options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-// })
-// .AddJwtBearer(options =>
-// {
-//     options.RequireHttpsMetadata = true;
-//     options.SaveToken = true;
-//     options.TokenValidationParameters = new TokenValidationParameters
-//     {
-//         ValidateIssuerSigningKey = true,
-//         IssuerSigningKey = new SymmetricSecurityKey(key),
-//         ValidateIssuer = false,
-//         ValidateAudience = false,
-//         ValidateLifetime = true,
-//         ClockSkew = TimeSpan.Zero
-//     };
-// });
+//-------------------- JWT Placeholder --------------------  
+var jwtSecretKey = builder.Configuration["JwtSettings:SecretKey"];
+var key = Encoding.UTF8.GetBytes(jwtSecretKey);
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = true;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(key),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.Zero
+    };
+});
+
+
+builder.Services.AddScoped<IJwtService, JwtService>();
 
 var app = builder.Build();
 
@@ -102,7 +110,7 @@ app.UseRouting();
 app.UseCors(MyAllowSpecificOrigins);
 
 // -------------------- JWT Placeholder --------------------
-// app.UseAuthentication();
+app.UseAuthentication();
 
 app.UseAuthorization();
 

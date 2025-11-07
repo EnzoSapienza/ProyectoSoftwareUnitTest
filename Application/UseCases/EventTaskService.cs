@@ -19,14 +19,14 @@ namespace Application.UseCases
             _mapper = mapper;
         }
 
-        public async Task<CreateEventTaskResponse> CreateEventTask(EventTaskRequest request)
+        public async Task<CreateEventTaskResponse> CreateEventTask(Guid organizerId,EventTaskRequest request)
         {
             if (request.DueDate < DateTime.Now)
                 throw new ExceptionBadRequest("La fecha de vencimiento no puede ser en el pasado");
 
             // TODO: Implementar comprobación de si existe el evento del EventId
 
-            var eventTask = await this._mapper.GetEventTaskEntity(request);
+            var eventTask = await this._mapper.GetEventTaskEntity(organizerId,request);
             await this._command.InsertEventTask(eventTask);
             return await this._mapper.GetCreateEventTaskResponse(eventTask);
         }
