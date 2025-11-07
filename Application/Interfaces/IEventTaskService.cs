@@ -13,7 +13,7 @@ namespace Application.Interfaces
     {
         Task<CreateEventTaskResponse> CreateEventTask(EventTaskRequest request);
 
-        Task<EventTaskResponse> GetEventTaskById(int id);
+        Task<DetailedEventTaskResponse> GetEventTaskById(int id);
 
         Task<EventTaskResponse> Update(int id, EventTaskUpdate dto);
     }

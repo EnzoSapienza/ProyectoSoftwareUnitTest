@@ -10,7 +10,7 @@ namespace Application.Interfaces
 {
     public interface IEventTaskQuery
     {
-        Task<EventTaskResponse?> GetById(int id);
+        Task<DetailedEventTaskResponse?> GetById(int id);
 
         Task<EventTask?> GetEventTaskById(int id);
     }

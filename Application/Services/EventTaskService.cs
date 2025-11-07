@@ -45,18 +45,18 @@ namespace Application.Services
             return await this._mapper.GetCreateEventTaskResponse(eventTask);
         }
 
-        public async Task<EventTaskResponse> GetEventTaskById(int id)
+        public async Task<DetailedEventTaskResponse> GetEventTaskById(int id)
         {
             if (id <= 0)
                 throw new ExceptionBadRequest("El Id debe ser un valor positivo");
-        
+
             var eventTask = await _query.GetEventTaskById(id);
 
             if (eventTask == null)
                 throw new ExceptionNotFound("Tarea del evento no encontrada");
 
-            var response = await this._mapper.GetEventTaskResponse(eventTask);
-
+            // Siempre devolver el DTO detallado
+            var response = await this._mapper.GetDetailedEventTaskResponse(eventTask);
             return response;
         }
 

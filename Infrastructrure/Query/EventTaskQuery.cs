@@ -22,7 +22,7 @@ namespace Infrastructrure.Query
         }
 
 
-        public async Task<EventTaskResponse?> GetById(int id)
+        public async Task<DetailedEventTaskResponse?> GetById(int id)
         {
             var entity = await _context.EventTasks
                 .Include(e => e.Blueprint)
@@ -33,7 +33,8 @@ namespace Infrastructrure.Query
             if (entity == null)
                 return null;
 
-            return new EventTaskResponse
+            // Siempre devolver el DTO detallado
+            return new DetailedEventTaskResponse
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
@@ -44,13 +45,13 @@ namespace Infrastructrure.Query
                 Result = entity.Result,
                 CreatedAt = entity.CreatedAt,
                 UpdatedAt = entity.UpdatedAt,
-                Blueprint = entity.Blueprint is null ? null : new TaskBlueprintResponse
+                Blueprint = entity.Blueprint != null ? new TaskBlueprintResponse
                 {
                     Id = entity.Blueprint.Id,
                     Name = entity.Blueprint.Name,
                     Description = entity.Blueprint.Description,
                     AssociatedServiceId = entity.Blueprint.AssociatedServiceId
-                },
+                } : null,
                 TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
                 {
                     Id = tr.Id,

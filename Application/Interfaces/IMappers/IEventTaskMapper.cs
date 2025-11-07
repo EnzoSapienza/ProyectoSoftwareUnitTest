@@ -14,5 +14,6 @@ namespace Application.Interfaces.IMappers
         Task<EventTask> GetEventTaskEntity(EventTaskRequest request);
         Task<CreateEventTaskResponse> GetCreateEventTaskResponse(EventTask enitity);
         Task<EventTaskResponse> GetEventTaskResponse(EventTask enitity);
+        Task<DetailedEventTaskResponse> GetDetailedEventTaskResponse(EventTask entity);
     }
 }

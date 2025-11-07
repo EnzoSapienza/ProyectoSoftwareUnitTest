@@ -41,7 +41,24 @@ namespace Application.Mappers
 
         public async Task<EventTaskResponse> GetEventTaskResponse(EventTask entity)
         {
-            return new EventTaskResponse
+            return await Task.FromResult(new EventTaskResponse
+            {
+                Id = entity.Id,
+                EventId = entity.EventId,
+                BlueprintId = entity.BlueprintId,
+                Name = entity.Name,
+                DueDate = entity.DueDate,
+                Status = entity.Status,
+                Result = entity.Result,
+                CreatedAt = entity.CreatedAt,
+                UpdatedAt = entity.UpdatedAt
+            });
+        }
+
+
+        public async Task<DetailedEventTaskResponse> GetDetailedEventTaskResponse(EventTask entity)
+        {
+            return await Task.FromResult(new DetailedEventTaskResponse
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
@@ -53,14 +70,14 @@ namespace Application.Mappers
                 CreatedAt = entity.CreatedAt,
                 UpdatedAt = entity.UpdatedAt,
 
-                // incluir Blueprint y TaskReferences
-                Blueprint = entity.Blueprint is null ? null : new TaskBlueprintResponse
+                // Incluir Blueprint y TaskReferences
+                Blueprint = entity.Blueprint != null ? new TaskBlueprintResponse
                 {
                     Id = entity.Blueprint.Id,
                     Name = entity.Blueprint.Name,
                     Description = entity.Blueprint.Description,
                     AssociatedServiceId = entity.Blueprint.AssociatedServiceId
-                },
+                } : null,
 
                 TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
                 {
@@ -69,7 +86,7 @@ namespace Application.Mappers
                     EntityType = tr.EntityType,
                     EventTaskId = tr.EventTaskId
                 }).ToList()
-            };
+            });
         }
     }
 }
