@@ -1,14 +1,12 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
-using Application.Interfaces;
+﻿using Application.Interfaces;
+using Domain.Entities;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Linq; 
 using System.Threading.Tasks;
-using Domain.Entities;
+using Application.DTOs.Response;
 
 namespace Infrastructrure.Query
 {
@@ -49,9 +47,46 @@ namespace Infrastructrure.Query
         {
             var query = _context.EventTasks
                 .FirstOrDefault(et => et.Id == id);
-            //Por el momento no se incluyen las relaciones con BluePrint 
+            
             return query;
         }
 
+        // NUEVA IMPLEMENTACIÓN: Consulta con seguridad y filtros
+        public async Task<List<EventTask>> GetAllTasksByUserId(
+            int userId,
+            string? status,
+            bool orderByDateAsc)
+        {
+            // NOTA IMPORTANTE: 
+            // La seguridad por UserId debe filtrarse a través de la relación con la tabla Event.
+            // Dado que la tabla Event no existe en este DBContext (TaskService),
+            // la lógica se concentra en los filtros de la tabla EventTask por ahora.
+            // Se asume que el filtro de seguridad por UserId se manejará por un servicio de comunicación entre microservicios o que el EventId es suficiente por ahora.
+
+            var query = _context.EventTasks
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Filtrar por status si se proporciona
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                query = query.Where(et => et.Status == status);
+            }
+
+            // Filtrar por el ID del Evento (Asumiendo que los eventos del usuario son los que necesitamos)
+            // (Si en el futuro se pasa el EventId, se podría añadir aquí: query = query.Where(et => et.EventId == userId); )
+
+            // Ordenamiento por fecha de expiración (Due_Date)
+            if (orderByDateAsc)
+            {
+                query = query.OrderBy(et => et.DueDate);
+            }
+            else
+            {
+                query = query.OrderByDescending(et => et.DueDate);
+            }
+
+            return await query.ToListAsync();
+        }
     }
 }

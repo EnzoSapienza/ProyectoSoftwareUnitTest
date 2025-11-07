@@ -13,5 +13,11 @@ namespace Application.Interfaces
         Task<EventTaskResponse?> GetById(int id);
 
         EventTask? GetEventTaskById(int id);
+
+        
+        Task<List<EventTask>> GetAllTasksByUserId(
+            int userId,
+            string? status,
+            bool orderByDateAsc);
     }
 }

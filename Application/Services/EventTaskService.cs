@@ -2,14 +2,13 @@
 using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
-using Application.Interfaces;
+using Application.Interfaces.IMappers;
+using Domain.Entities;
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Linq; 
 using System.Text;
 using System.Threading.Tasks;
-using Domain.Entities;
-using Application.Interfaces.IMappers;
 
 namespace Application.Services
 {
@@ -34,9 +33,6 @@ namespace Application.Services
             if (request.DueDate < DateOnly.FromDateTime(DateTime.Now))
                 throw new ExceptionBadRequest("La fecha de vencimiento no puede ser en el pasado");
 
-            //Validaciones de negocio a implementar ?
-            //Evento no existe
-            //TaskBlueprint no existe
 
             var eventTask = await this._mapper.GetEventTaskEntity(request);
 
@@ -63,14 +59,43 @@ namespace Application.Services
 
         public async Task<EventTaskResponse> Update(int id, EventTaskUpdate dto)
         {
-            // Primero verificar si existe
+            
             var existing = await _query.GetById(id);
             if (existing == null)
                 throw new KeyNotFoundException($"Tarea {id} no encontrada.");
 
-            // Actualizar usando el Command
+           
             var updated = await _command.Update(id, dto);
             return updated;
+        }
+
+       
+        public async Task<List<EventTaskResponse>> GetAllTasks(
+            int userId,
+            string? status,
+            bool orderByDateAsc)
+        {
+            
+            if (userId <= 0)
+                throw new ExceptionBadRequest("El ID del usuario es inválido (no se pudo descifrar el token).");
+
+            
+            var tasks = await _query.GetAllTasksByUserId(userId, status, orderByDateAsc);
+
+            if (tasks == null || !tasks.Any())
+            {
+                
+                return new List<EventTaskResponse>();
+            }
+
+            
+            var responseList = new List<EventTaskResponse>();
+            foreach (var task in tasks)
+            {
+                responseList.Add(await _mapper.GetEventTaskResponse(task));
+            }
+
+            return responseList;
         }
     }
 }
