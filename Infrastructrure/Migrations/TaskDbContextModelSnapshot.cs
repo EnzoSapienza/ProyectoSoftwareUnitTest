@@ -88,6 +88,10 @@ namespace Infrastructrure.Migrations
 
                     b.HasIndex("BlueprintId");
 
+                    b.HasIndex("EventId", "BlueprintId")
+                        .IsUnique()
+                        .HasFilter("[blueprint_id] IS NOT NULL");
+
                     b.ToTable("EventTask", (string)null);
                 });
 

@@ -18,24 +18,19 @@ namespace Infrastructrure.Query
             _context = context;
         }
 
-        public async Task<IList<EventBlueprint>> GetBlueprintsByEventTypeId(int eventTypeId)
+        public async Task<IList<EventBlueprint>> GetBlueprintsByEventTypeId(int eventTypeId, int eventId)
         {
-            var temp = await _context.TaskBlueprints
-                .OfType<EventBlueprint>()
-                .AsNoTracking()
-                .ToListAsync();
-
             return await _context.TaskBlueprints
                 .OfType<EventBlueprint>()
-                .Where(tb => tb.AssociatedTypeId == eventTypeId)
+                .Where(tb => tb.AssociatedTypeId == eventTypeId && !tb.EventTasks.Any(et => et.EventId == eventId))
                 .ToListAsync();
         }
 
-        public async Task<IList<ServiceBlueprint>> GetBlueprintsByServiceIds(IList<int> serviceIds)
+        public async Task<IList<ServiceBlueprint>> GetBlueprintsByServiceIds(IList<int> serviceIds, int eventId)
         {
             return await _context.TaskBlueprints
                 .OfType<ServiceBlueprint>()
-                .Where(tb => serviceIds.Contains(tb.AssociatedServiceId))
+                .Where(tb => serviceIds.Contains(tb.AssociatedServiceId) && !tb.EventTasks.Any(et => et.EventId == eventId))
                 .ToListAsync();
         }
     }
