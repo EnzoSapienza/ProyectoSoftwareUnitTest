@@ -14,14 +14,17 @@ namespace Infrastructrure.Persistence.EntityConfiguration
                   .HasColumnName("id")
                   .ValueGeneratedOnAdd();
 
+            entity.HasIndex(et => new { et.EventId, et.BlueprintId })
+                  .IsUnique();
+
             entity.Property(et => et.Status)
                   .HasConversion<string>()
                   .HasMaxLength(50)
                   .HasColumnName("status");
 
             entity.HasOne(et => et.Blueprint)
-                .WithMany(tb => tb.EventTasks)
-                .HasForeignKey(et => et.BlueprintId);
+                  .WithMany(tb => tb.EventTasks)
+                  .HasForeignKey(et => et.BlueprintId);
 
             entity.HasMany(et => et.TaskReferences)
                   .WithOne(tr => tr.EventTask)

@@ -35,13 +35,15 @@ namespace Application.UseCases
         private async Task<List<EventTaskResponse>> CreateTasksFromBlueprints(Guid organizerId, IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate)
         {
             var result = new List<EventTaskResponse>();
-            
-            foreach (var blueprint in blueprints)
+
+            var tasks = await Task.WhenAll(blueprints.Select(async b =>
             {
-                var task = await _mapper.GetFromBlueprint(blueprint, eventId, eventDate, organizerId);
-                await _taskCommand.InsertEventTask(task);
+                var task = await this._mapper.GetFromBlueprint(b, eventId, eventDate, organizerId);
                 result.Add(await _mapper.GetEventTaskResponse(task));
-            }
+                return task;
+            }).ToList());
+
+            await this._taskCommand.InsertRangeEventTasks(tasks);
 
             return result;
         }
