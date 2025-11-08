@@ -1,10 +1,11 @@
-﻿using Application.Interfaces;
+﻿// Infrastructrure/Query/EventTaskQuery.cs
+using Application.Interfaces;
 using Domain.Entities;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
 using System.Threading.Tasks;
 using Application.DTOs.Response;
 
@@ -13,7 +14,6 @@ namespace Infrastructrure.Query
     public class EventTaskQuery : IEventTaskQuery
     {
         private readonly TaskDbContext _context;
-
         public EventTaskQuery(TaskDbContext context)
         {
             _context = context;
@@ -25,16 +25,15 @@ namespace Infrastructrure.Query
             var entity = await _context.EventTasks
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == id);
-
             if (entity == null)
                 return null;
-
             return new EventTaskResponse
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
                 BlueprintId = entity.BlueprintId,
                 Name = entity.Name,
+
                 DueDate = entity.DueDate,
                 Status = entity.Status,
                 Result = entity.Result,
@@ -43,38 +42,64 @@ namespace Infrastructrure.Query
             };
         }
 
-        public EventTask? GetEventTaskById(int id)
+        public EventTask?
+        GetEventTaskById(int id)
         {
             var query = _context.EventTasks
                 .FirstOrDefault(et => et.Id == id);
-            
             return query;
         }
 
-        // NUEVA IMPLEMENTACIÓN: Consulta con seguridad y filtros
-        public async Task<List<EventTask>> GetAllTasksByUserId(
+        // Nuevo método para manejar todos los filtros
+        public async Task<List<EventTask>> GetTasksWithFilters(
             int userId,
+            int? eventId,
+            int? blueprintId,
+            DateOnly? dueDateFrom,
+            DateOnly? dueDateTo,
+            string? name,
             string? status,
             bool orderByDateAsc)
         {
-            // NOTA IMPORTANTE: 
-            // La seguridad por UserId debe filtrarse a través de la relación con la tabla Event.
-            // Dado que la tabla Event no existe en este DBContext (TaskService),
-            // la lógica se concentra en los filtros de la tabla EventTask por ahora.
-            // Se asume que el filtro de seguridad por UserId se manejará por un servicio de comunicación entre microservicios o que el EventId es suficiente por ahora.
-
             var query = _context.EventTasks
                 .AsNoTracking()
                 .AsQueryable();
 
-            // Filtrar por status si se proporciona
+
+            // Filtro por EventId
+            if (eventId.HasValue)
+            {
+                query = query.Where(et => et.EventId == eventId.Value);
+            }
+
+            // Filtro por BlueprintId
+            if (blueprintId.HasValue)
+            {
+                query = query.Where(et => et.BlueprintId == blueprintId.Value);
+            }
+
+            // Filtro por rango de fechas
+            if (dueDateFrom.HasValue)
+            {
+                query = query.Where(et => et.DueDate >= dueDateFrom.Value);
+            }
+
+            if (dueDateTo.HasValue)
+            {
+                query = query.Where(et => et.DueDate <= dueDateTo.Value);
+            }
+
+            // Filtro por nombre (búsqueda parcial)
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                query = query.Where(et => et.Name.Contains(name));
+            }
+
+            // Filtro por status
             if (!string.IsNullOrWhiteSpace(status))
             {
                 query = query.Where(et => et.Status == status);
             }
-
-            // Filtrar por el ID del Evento (Asumiendo que los eventos del usuario son los que necesitamos)
-            // (Si en el futuro se pasa el EventId, se podría añadir aquí: query = query.Where(et => et.EventId == userId); )
 
             // Ordenamiento por fecha de expiración (Due_Date)
             if (orderByDateAsc)
@@ -87,6 +112,23 @@ namespace Infrastructrure.Query
             }
 
             return await query.ToListAsync();
+        }
+
+        
+        public async Task<List<EventTask>> GetAllTasksByUserId(
+            int userId,
+            string? status,
+            bool orderByDateAsc)
+        {
+            return await GetTasksWithFilters(
+                userId: userId,
+                eventId: null,
+                blueprintId: null,
+                dueDateFrom: null,
+                dueDateTo: null,
+                name: null,
+                status: status,
+                orderByDateAsc: orderByDateAsc);
         }
     }
 }

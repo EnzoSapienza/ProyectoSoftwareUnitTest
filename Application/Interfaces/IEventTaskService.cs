@@ -22,5 +22,8 @@ namespace Application.Interfaces
             int userId,
             string? status,
             bool orderByDateAsc);
+        Task<List<EventTaskResponse>> GetTasksWithFilters(
+            int userId,
+            EventTaskFilterRequest filters);
     }
 }

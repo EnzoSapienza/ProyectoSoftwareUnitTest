@@ -19,5 +19,15 @@ namespace Application.Interfaces
             int userId,
             string? status,
             bool orderByDateAsc);
+        // Nuevo método con filtros completos
+        Task<List<EventTask>> GetTasksWithFilters(
+            int userId,
+            int? eventId,
+            int? blueprintId,
+            DateOnly? dueDateFrom,
+            DateOnly? dueDateTo,
+            string? name,
+            string? status,
+            bool orderByDateAsc);
     }
 }

@@ -1,10 +1,11 @@
-﻿using Application.DTOs.Request;
+﻿// TaskService.Controllers/EventTaskController.cs
+using Application.DTOs.Request;
 using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace TaskService.Controllers
@@ -14,7 +15,6 @@ namespace TaskService.Controllers
     public class EventTaskController : Controller
     {
         private readonly IEventTaskService _service;
-
         public EventTaskController(IEventTaskService service)
         {
             _service = service;
@@ -33,10 +33,10 @@ namespace TaskService.Controllers
                 int statusCode = ex switch
                 {
                     ExceptionBadRequest => 400,
+
                     ExceptionNotFound => 404,
                     _ => 500
                 };
-
                 var result = new ApiError { Message = ex.Message };
                 return new JsonResult(result) { StatusCode = statusCode };
             }
@@ -55,6 +55,7 @@ namespace TaskService.Controllers
                 int statusCode = ex switch
                 {
                     ExceptionBadRequest => 400,
+
                     ExceptionNotFound => 404,
                     _ => 500
                 };
@@ -82,20 +83,47 @@ namespace TaskService.Controllers
             }
         }
 
+        // GET con filtros avanzados - Nuevo endpoint
+        [HttpGet("filter")]
+        [ProducesResponseType(typeof(List<EventTaskResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetTasksWithFilters([FromQuery] EventTaskFilterRequest filters)
+        {
+            try
+            {
+                // SIMULACIÓN DE SEGURIDAD: 
+                // Esto vendría del token JWT en un proyecto real
+                int userId = 1;
+
+                var result = await this._service.GetTasksWithFilters(userId, filters);
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                int statusCode = ex switch
+                {
+                    ExceptionBadRequest => 400,
+                    ExceptionNotFound => 404,
+                    _ => 500
+                };
+                var result = new ApiError { Message = ex.Message };
+                return new JsonResult(result) { StatusCode = statusCode };
+            }
+        }
+
+        // Mantener endpoint existente para compatibilidad (llama al nuevo método de servicio)
         // GET con filtros y seguridad (RL: GET /api/EventTask?orderByDate&status)
         [HttpGet]
         [ProducesResponseType(typeof(List<EventTaskResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> GetAllEventTasks(
             [FromQuery(Name = "status")] string? status,
-            // Por defecto, ordenamos de forma ascendente (true) si el parámetro está vacío o no se especifica.
             [FromQuery(Name = "orderByDate")] bool orderByDateAsc = true)
         {
             try
             {
                 // SIMULACIÓN DE SEGURIDAD: 
-                // En un proyecto real, el [Authorize] middleware habría extraído el ID del token.
-                // Simulamos el ID del organizador, que se requiere para limitar la búsqueda.
                 int userId = 1;
 
                 var result = await this._service.GetAllTasks(userId, status, orderByDateAsc);
@@ -107,6 +135,7 @@ namespace TaskService.Controllers
                 int statusCode = ex switch
                 {
                     ExceptionBadRequest => 400,
+
                     ExceptionNotFound => 404,
                     _ => 500
                 };

@@ -13,7 +13,6 @@ using Template.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 // Add services to the container.
 
 builder.Services.AddScoped<IGenericoMapper, GenericoMapper>();
@@ -30,6 +29,8 @@ builder.Services.AddScoped<IAlbumCommand, AlbumCommand>();
 builder.Services.AddScoped<IAlbumQuery, AlbumQuery>();
 builder.Services.AddScoped<IAlbumService, AlbumService>();
 builder.Services.AddScoped<IAlbumMapper, AlbumMapper>();
+
+builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
 
 builder.Services.AddScoped<IEventTaskCommand, EventTaskCommand>();
 builder.Services.AddScoped<IEventTaskQuery, EventTaskQuery>();
@@ -72,7 +73,8 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 
-var connectionString = builder.Configuration["ConnectionString"];
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));
 
 // -------------------- JWT Placeholder --------------------
