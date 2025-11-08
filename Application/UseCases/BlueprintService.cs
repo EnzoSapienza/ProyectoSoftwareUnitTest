@@ -34,10 +34,9 @@ namespace Application.UseCases
         // Nota: IEnumerable<T> para evitar problemas de invariancia con IList<T>
         private async Task<List<EventTaskResponse>> CreateTasksFromBlueprints(Guid organizerId, IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate)
         {
-            var tasks = await Task.WhenAll(blueprints.Select(async b => await this._mapper.GetFromBlueprint(b, eventId, eventDate, organizerId)).ToList());
-            await this._taskCommand.InsertRangeEventTasks([.. tasks]);
-
-            return [.. await Task.WhenAll(tasks.Select(async t => await this._mapper.GetEventTaskResponse(t)).ToList())];
+            var tasks = await this._mapper.GetFromBlueprints(blueprints, eventId, eventDate, organizerId);
+            await this._taskCommand.InsertRangeEventTasks(tasks);
+            return await this._mapper.GetAllEventTaskResponses(tasks);
         }
     }
 }

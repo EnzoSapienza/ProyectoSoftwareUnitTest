@@ -8,7 +8,7 @@ namespace Application.Mappers
 {
     public class EventTaskMapper : IEventTaskMapper
     {
-        public async Task<EventTask> GetEventTaskEntity(Guid organizerId,EventTaskRequest request)
+        public async Task<EventTask> GetEventTaskEntity(Guid organizerId, EventTaskRequest request)
         {
             return new EventTask
             {
@@ -63,9 +63,9 @@ namespace Application.Mappers
             return entity;
         }
 
-        public async Task<EventTask> GetFromBlueprint(TaskBlueprint blueprint, int eventId, DateTime eventDate, Guid organizerId)
+        public async Task<List<EventTask>> GetFromBlueprints(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
         {
-            return new EventTask
+            return blueprints.Select(blueprint => new EventTask
             {
                 OrganizerId = organizerId,
                 EventId = eventId,
@@ -77,7 +77,13 @@ namespace Application.Mappers
                 Result = string.Empty,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
-            };
+            }).ToList();
+        }
+
+        public async Task<List<EventTaskResponse>> GetAllEventTaskResponses(IList<EventTask> entities)
+        {
+            var responses = entities.Select(async e => await this.GetEventTaskResponse(e)).ToList();
+            return [.. await Task.WhenAll(responses)];
         }
     }
 }

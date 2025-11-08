@@ -7,9 +7,10 @@ namespace Application.Interfaces.IMappers
     public interface IEventTaskMapper
     {
         Task<EventTask> GetEventTaskEntity(Guid organizerId, EventTaskRequest request);
-        Task<CreateEventTaskResponse> GetCreateEventTaskResponse(EventTask enitity);
+        Task<CreateEventTaskResponse> GetCreateEventTaskResponse(EventTask entity);
         Task<EventTaskResponse> GetEventTaskResponse(EventTask enitity);
+        Task<List<EventTaskResponse>> GetAllEventTaskResponses(IList<EventTask> entities);
         Task<EventTask> UpdateEventTask(EventTask entity, EventTaskUpdate dto);
-        Task<EventTask> GetFromBlueprint(TaskBlueprint blueprint, int eventId, DateTime eventDate, Guid organizerId);
+        Task<List<EventTask>> GetFromBlueprints(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId);
     }
 }

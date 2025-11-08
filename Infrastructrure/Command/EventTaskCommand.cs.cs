@@ -19,7 +19,6 @@ namespace Infrastructrure.Command
         public async Task InsertEventTask(EventTask eventTask)
         {
             _context.EventTasks.Add(eventTask);
-
             await _context.SaveChangesAsync();
         }
 
