@@ -1,83 +1,45 @@
 ﻿using Application.DTOs.Request;
 using Application.DTOs.Response;
-using Application.Exceptions;
 using Application.Interfaces;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace TaskService.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
-    public class EventTaskController : Controller
+    [Route("api/[controller]")]
+    [Authorize]
+    public class EventTaskController : ControllerBase
     {
         private readonly IEventTaskService _service;
+        private readonly IJwtService _jwt;
 
-        public EventTaskController(IEventTaskService service)
+        public EventTaskController(IEventTaskService service, IJwtService jwt)
         {
             _service = service;
+            _jwt = jwt;
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateEventTask([FromBody] EventTaskRequest request)
+        public async Task<ActionResult<CreateEventTaskResponse>> CreateEventTask([FromBody] EventTaskRequest request)
         {
-            try
-            {
-                var result = await this._service.CreateEventTask(request);
-                return new JsonResult(result) { StatusCode = 201 };
-            }
-            catch (Exception ex)
-            {
-                int statusCode = ex switch
-                {
-                    ExceptionBadRequest => 400,
-                    ExceptionNotFound => 404,
-                    _ => 500
-                };
-
-                var result = new ApiError { Message = ex.Message };
-                return new JsonResult(result) { StatusCode = statusCode };
-            }
+            var organizerId = _jwt.GetUserIdFromToken();
+            var result = await _service.CreateEventTask(organizerId, request);
+            return CreatedAtAction(nameof(GetEventTaskById), new { id = result.Id }, result);
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetEventTaskById(int id)
+        public async Task<ActionResult<EventTaskResponse>> GetEventTaskById([FromRoute] int id)
         {
-            try
-            {
-                var result = await this._service.GetEventTaskById(id);
-                return new JsonResult(result) { StatusCode = 200 };
-            }
-            catch (Exception ex)
-            {
-                int statusCode = ex switch
-                {
-                    ExceptionBadRequest => 400,
-                    ExceptionNotFound => 404,
-                    _ => 500
-                };
-                var result = new ApiError { Message = ex.Message };
-                return new JsonResult(result) { StatusCode = statusCode };
-            }
+            var result = await _service.GetEventTaskById(id);
+            return Ok(result);
         }
 
-
         [HttpPut("{id}")]
-        public async Task<ActionResult<EventTaskResponse>> UpdateEventTask(int id, [FromBody] EventTaskUpdate dto)
+        public async Task<ActionResult<EventTaskResponse>> UpdateEventTask([FromRoute] int id, [FromBody] EventTaskUpdate dto)
         {
-            try
-            {
-                var result = await _service.Update(id, dto);
-                return Ok(result);
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(new { message = ex.Message });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { message = $"An error occurred: {ex.Message}" });
-            }
+            var result = await _service.Update(id, dto);
+            return Ok(result);
         }
     }
 }

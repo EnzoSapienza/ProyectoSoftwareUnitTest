@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Domain.Enums;
 
 namespace Application.DTOs.Request
 {
     public class EventTaskUpdate
     {   
-        //Puse solo los campos editables 
-        public string Name { get; set; }
-        public DateOnly? DueDate { get; set; }
-        public string Status { get; set; }
-        public string Result { get; set; }
+        public string? Name { get; set; }
+
+        public string? Description { get; set; }
+
+        public DateTime? DueDate { get; set; }
+
+        public StatusEnum? Status { get; set; }
+
+        public string? Result { get; set; }
     }
 }

@@ -1,11 +1,6 @@
 ﻿using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructrure.Persistence.EntityConfiguration
 {
@@ -14,12 +9,15 @@ namespace Infrastructrure.Persistence.EntityConfiguration
         public void Configure(EntityTypeBuilder<TaskReference> entity)
         {
             entity.ToTable("Task_Reference");
-            entity.HasKey("Id");
-            entity.Property(tr => tr.Id).ValueGeneratedOnAdd();
+            entity.HasKey(tb => tb.Id);
+            entity.Property(tb => tb.Id)
+                  .HasColumnName("id")
+                  .ValueGeneratedOnAdd();
 
             entity.HasOne(tr => tr.EventTask)
-                .WithMany(et => et.TaskReferences)
-                .HasForeignKey(tr => tr.EventTaskId);
+                  .WithMany(et => et.TaskReferences)
+                  .HasForeignKey(tr => tr.EventTaskId)
+                  .IsRequired();
         }
     }
 }

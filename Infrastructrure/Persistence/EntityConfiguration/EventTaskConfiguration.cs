@@ -1,11 +1,6 @@
 ﻿using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructrure.Persistence.EntityConfiguration
 {
@@ -14,16 +9,27 @@ namespace Infrastructrure.Persistence.EntityConfiguration
         public void Configure(EntityTypeBuilder<EventTask> entity)
         {
             entity.ToTable("EventTask");
-            entity.HasKey("Id");
-            entity.Property(et => et.Id).ValueGeneratedOnAdd();
+            entity.HasKey(tb => tb.Id);
+            entity.Property(tb => tb.Id)
+                  .HasColumnName("id")
+                  .ValueGeneratedOnAdd();
+
+            entity.HasIndex(et => new { et.EventId, et.BlueprintId })
+                  .IsUnique();
+
+            entity.Property(et => et.Status)
+                  .HasConversion<string>()
+                  .HasMaxLength(50)
+                  .HasColumnName("status");
 
             entity.HasOne(et => et.Blueprint)
-                .WithMany(tb => tb.EventTasks)
-                .HasForeignKey(et => et.BlueprintId);
+                  .WithMany(tb => tb.EventTasks)
+                  .HasForeignKey(et => et.BlueprintId);
 
             entity.HasMany(et => et.TaskReferences)
-                .WithOne(tr => tr.EventTask)
-                .HasForeignKey(tr => tr.EventTaskId);
+                  .WithOne(tr => tr.EventTask)
+                  .HasForeignKey(tr => tr.EventTaskId)
+                  .IsRequired();
         }
     }
 }

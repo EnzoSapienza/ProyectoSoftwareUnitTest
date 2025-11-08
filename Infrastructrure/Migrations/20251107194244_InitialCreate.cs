@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infrastructrure.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,6 +19,9 @@ namespace Infrastructrure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     name = table.Column<string>(type: "varchar(MAX)", nullable: false),
                     description = table.Column<string>(type: "varchar(MAX)", nullable: false),
+                    days_before_event = table.Column<int>(type: "int", nullable: false),
+                    blueprint_type = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
+                    associated_type_id = table.Column<int>(type: "int", nullable: true),
                     associated_service_id = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
@@ -32,14 +35,18 @@ namespace Infrastructrure.Migrations
                 {
                     id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    organizer_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     event_id = table.Column<int>(type: "int", nullable: false),
                     name = table.Column<string>(type: "varchar(MAX)", nullable: false),
-                    due_date = table.Column<DateOnly>(type: "date", nullable: false),
-                    status = table.Column<string>(type: "varchar(MAX)", nullable: false),
+                    description = table.Column<string>(type: "varchar(MAX)", nullable: false),
+                    due_date = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    status = table.Column<string>(type: "varchar(MAX)", maxLength: 50, nullable: false),
                     result = table.Column<string>(type: "varchar(MAX)", nullable: false),
                     created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                     updated_at = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    blueprint_id = table.Column<int>(type: "int", nullable: false)
+                    reference_entity_type = table.Column<string>(type: "varchar(100)", nullable: true),
+                    reference_entity_id = table.Column<string>(type: "varchar(100)", nullable: true),
+                    blueprint_id = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -48,31 +55,7 @@ namespace Infrastructrure.Migrations
                         name: "FK_EventTask_TaskBlueprint_blueprint_id",
                         column: x => x.blueprint_id,
                         principalTable: "TaskBlueprint",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "TaskCreationRule",
-                columns: table => new
-                {
-                    id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    trigger_type = table.Column<string>(type: "varchar(MAX)", nullable: false),
-                    trigger_value = table.Column<string>(type: "varchar(MAX)", nullable: false),
-                    days_before_event = table.Column<int>(type: "int", nullable: false),
-                    task_name_template = table.Column<string>(type: "varchar(MAX)", nullable: true),
-                    task_blueprint_id = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_TaskCreationRule", x => x.id);
-                    table.ForeignKey(
-                        name: "FK_TaskCreationRule_TaskBlueprint_task_blueprint_id",
-                        column: x => x.task_blueprint_id,
-                        principalTable: "TaskBlueprint",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -105,11 +88,6 @@ namespace Infrastructrure.Migrations
                 name: "IX_Task_Reference_task_id",
                 table: "Task_Reference",
                 column: "task_id");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_TaskCreationRule_task_blueprint_id",
-                table: "TaskCreationRule",
-                column: "task_blueprint_id");
         }
 
         /// <inheritdoc />
@@ -117,9 +95,6 @@ namespace Infrastructrure.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Task_Reference");
-
-            migrationBuilder.DropTable(
-                name: "TaskCreationRule");
 
             migrationBuilder.DropTable(
                 name: "EventTask");

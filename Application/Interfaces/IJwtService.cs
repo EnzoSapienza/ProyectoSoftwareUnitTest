@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Application.DTOs.Request
+namespace Application.Interfaces
 {
-    public class GeneroRequest
+    public interface IJwtService
     {
-        public string Nombre { get; set; }
+        Guid GetUserIdFromToken();
     }
 }
