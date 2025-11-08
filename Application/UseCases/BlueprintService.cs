@@ -32,10 +32,10 @@ namespace Application.UseCases
         }
 
         // Nota: IEnumerable<T> para evitar problemas de invariancia con IList<T>
-        private async Task<List<EventTaskResponse>> CreateTasksFromBlueprints(Guid organizerId,IEnumerable<TaskBlueprint> blueprints,int eventId,DateTime eventDate)
+        private async Task<List<EventTaskResponse>> CreateTasksFromBlueprints(Guid organizerId, IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate)
         {
             var result = new List<EventTaskResponse>();
-
+            
             foreach (var blueprint in blueprints)
             {
                 var task = await _mapper.GetFromBlueprint(blueprint, eventId, eventDate, organizerId);

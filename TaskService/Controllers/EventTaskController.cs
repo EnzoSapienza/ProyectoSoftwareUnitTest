@@ -29,14 +29,14 @@ namespace TaskService.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<EventTaskResponse>> GetEventTaskById(int id)
+        public async Task<ActionResult<EventTaskResponse>> GetEventTaskById([FromRoute] int id)
         {
             var result = await _service.GetEventTaskById(id);
             return Ok(result);
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<EventTaskResponse>> UpdateEventTask(int id, [FromBody] EventTaskUpdate dto)
+        public async Task<ActionResult<EventTaskResponse>> UpdateEventTask([FromRoute] int id, [FromBody] EventTaskUpdate dto)
         {
             var result = await _service.Update(id, dto);
             return Ok(result);

@@ -20,6 +20,11 @@ namespace Infrastructrure.Query
 
         public async Task<IList<EventBlueprint>> GetBlueprintsByEventTypeId(int eventTypeId)
         {
+            var temp = await _context.TaskBlueprints
+                .OfType<EventBlueprint>()
+                .AsNoTracking()
+                .ToListAsync();
+
             return await _context.TaskBlueprints
                 .OfType<EventBlueprint>()
                 .Where(tb => tb.AssociatedTypeId == eventTypeId)

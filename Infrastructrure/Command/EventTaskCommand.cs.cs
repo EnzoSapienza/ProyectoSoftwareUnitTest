@@ -23,6 +23,12 @@ namespace Infrastructrure.Command
             await _context.SaveChangesAsync();
         }
 
+        public async Task InsertRangeEventTasks(IList<EventTask> eventTasks)
+        {
+            _context.EventTasks.AddRange(eventTasks);
+            await _context.SaveChangesAsync();
+        }
+
 
         public async Task Update(EventTask entity)
         {
