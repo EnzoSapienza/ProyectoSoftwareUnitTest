@@ -3,6 +3,7 @@ using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IMappers;
+using Domain.Enums;
 
 namespace Application.UseCases
 {
@@ -42,6 +43,21 @@ namespace Application.UseCases
 
             // Siempre devolver el DTO detallado 
             return await this._mapper.GetDetailedEventTaskResponse(eventTask);
+        }
+
+        public async Task<decimal> GetTaskProgress(int eventId)
+        {
+            var taskProgressCount = await _query.GetEventTasksCount(StatusEnum.EnProgreso, eventId);
+            var taskCompletedCount = await _query.GetEventTasksCount(StatusEnum.Completada, eventId);
+
+            if (taskCompletedCount == 0)
+            {   
+                return 0;
+            }
+
+            var percentage = (decimal)taskCompletedCount / (taskProgressCount + taskCompletedCount);
+
+            return percentage;
         }
 
         public async Task<EventTaskResponse> Update(int id, EventTaskUpdate dto)

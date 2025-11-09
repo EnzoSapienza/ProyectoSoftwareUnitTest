@@ -3,6 +3,7 @@ using Application.Interfaces;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Domain.Entities;
+using Domain.Enums;
 
 namespace Infrastructrure.Query
 {
@@ -36,5 +37,10 @@ namespace Infrastructrure.Query
             return query;
         }
 
+        public async Task<int> GetEventTasksCount(StatusEnum status, int eventId)
+        {
+            var count = await _context.EventTasks.Where(et => et.Status == status && et.EventId == eventId).CountAsync();
+            return count;
+        }
     }
 }
