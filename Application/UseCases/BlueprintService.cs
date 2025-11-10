@@ -1,5 +1,6 @@
 ﻿using Application.DTOs.Request;
 using Application.DTOs.Response;
+using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
@@ -37,7 +38,7 @@ namespace Application.UseCases
             var userRole = this._jwtService.GetRoleIdFromToken();
 
             if (userRole != 2)
-                throw new AuthenticationException("Sólo los administradores pueden crear blueprints.");
+                throw new ExceptionBadRequest("Sólo los administradores pueden crear blueprints.");
 
             // TODO: Validar que los servicios existan
 
