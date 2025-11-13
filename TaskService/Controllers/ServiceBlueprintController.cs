@@ -20,6 +20,16 @@ namespace TaskService.Controllers
             _jwtService = jwtService;
         }
 
+        // Crear blueprints para servicios
+        [HttpPost]
+        public async Task<ActionResult<IList<CreateBlueprintResponse>>> Create([FromBody] List<ServiceBlueprintRequest> request)
+        {
+            // Nota: conocer el rol es responsabilidad de Application, no de Presentation
+            // No añadir lógica de autorización aquí
+            var result = await _service.CreateServiceBlueprint(request);
+            return StatusCode(201, result);
+        }
+
         // Crea tareas a partir de blueprints asociados a servicios
         [HttpPost("Task")]
         public async Task<ActionResult<IList<EventTaskResponse>>> CreateByService([FromBody] TaskByServiceRequest request)

@@ -25,6 +25,8 @@ builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
 // Blueprints
 builder.Services.AddScoped<IBlueprintService, BlueprintService>();
 builder.Services.AddScoped<IBlueprintQuery, BlueprintQuery>();
+builder.Services.AddScoped<IBlueprintCommand, BlueprintCommand>();
+builder.Services.AddScoped<IBlueprintMapper, BlueprintMapper>();
 
 builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
 
