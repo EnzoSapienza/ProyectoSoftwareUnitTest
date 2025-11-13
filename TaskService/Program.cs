@@ -1,8 +1,10 @@
 using Application.Interfaces;
+using Application.Interfaces.IHttpApi;
 using Application.Interfaces.IMappers;
 using Application.Mappers;
 using Application.UseCases;
 using Infrastructrure.Command;
+using Infrastructrure.HttpRequests;
 using Infrastructrure.Persistence;
 using Infrastructrure.Query;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,8 +12,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+using Refit;
 using System.Text;
 using System.Text.Json.Serialization;
+using Template.Http;
 using Template.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,11 +32,32 @@ builder.Services.AddScoped<IBlueprintQuery, BlueprintQuery>();
 builder.Services.AddScoped<IBlueprintCommand, BlueprintCommand>();
 builder.Services.AddScoped<IBlueprintMapper, BlueprintMapper>();
 
+// Mappers
 builder.Services.AddScoped<IEventTaskMapper, EventTaskMapper>();
 
+#region -------------------- Refit Task Client Configuration --------------------
+builder.Services.AddRefitClient<IEventApi>()
+    .ConfigureHttpClient(c =>
+    {
+        c.BaseAddress = new Uri(builder.Configuration["Services:EventUrl"] ?? "https://localhost:7001");
+    })
+    .AddHttpMessageHandler<AuthHeaderHandler>();
+builder.Services.AddScoped<IEventRequest, EventRequest>();
 
+builder.Services.AddRefitClient<IServiceApi>()
+    .ConfigureHttpClient(c =>
+    {
+        c.BaseAddress = new Uri(builder.Configuration["Services:ServiceUrl"] ?? "https://localhost:7002");
+    })
+    .AddHttpMessageHandler<AuthHeaderHandler>();
+builder.Services.AddScoped<IServiceRequest, ServiceRequest>();
 
-// -------------------- CORS --------------------
+// Handler para propagar Authorization
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<AuthHeaderHandler>();
+#endregion
+
+#region -------------------- CORS --------------------
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 
 builder.Services.AddCors(options =>
@@ -52,8 +77,9 @@ builder.Services.AddCors(options =>
                           .AllowCredentials();
                       });
 });
+#endregion
 
-builder.Services.AddHttpContextAccessor(); 
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddControllers() // Adding Enum convertion
     .AddJsonOptions(opt => opt.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
@@ -72,11 +98,10 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 
-
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));
 
-//-------------------- JWT Placeholder --------------------  
+#region -------------------- JWT Placeholder --------------------  
 var jwtSecretKey = builder.Configuration["JwtSettings:SecretKey"];
 var key = Encoding.UTF8.GetBytes(jwtSecretKey);
 builder.Services.AddAuthentication(options =>
@@ -98,7 +123,7 @@ builder.Services.AddAuthentication(options =>
         ClockSkew = TimeSpan.Zero
     };
 });
-
+#endregion
 
 builder.Services.AddScoped<IJwtService, JwtService>();
 
