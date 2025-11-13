@@ -72,7 +72,8 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 
-var connectionString = builder.Configuration["ConnectionString"];
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<TaskDbContext>(options => options.UseSqlServer(connectionString));
 
 //-------------------- JWT Placeholder --------------------  

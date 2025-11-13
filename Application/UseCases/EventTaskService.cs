@@ -1,7 +1,15 @@
-﻿using Application.DTOs.Request;
+﻿
+using Application.DTOs.Request;
 using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
+using Application.Interfaces.IMappers;
+using Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Application.Interfaces.IMappers;
 using Domain.Enums;
 
@@ -73,6 +81,56 @@ namespace Application.UseCases
             await _command.Update(entity);
 
             return await this._mapper.GetEventTaskResponse(entity);
+        }
+
+        // Nuevo método para manejar filtros completos
+        public async Task<List<EventTaskResponse>> GetTasksWithFilters(Guid userId, EventTaskFilterRequest filters)
+        {
+
+            // Validación de rango de fechas
+            if (filters.DueDateFrom.HasValue && filters.DueDateTo.HasValue &&
+                filters.DueDateFrom > filters.DueDateTo)
+            {
+                throw new ExceptionBadRequest("La fecha 'desde' no puede ser mayor que la fecha 'hasta'");
+            }
+
+            var tasks = await _query.GetTasksWithFilters(
+                userId: userId,
+                eventId: filters.EventId,
+                dueDateFrom: filters.DueDateFrom,
+                dueDateTo: filters.DueDateTo,
+                name: filters.Name,
+                status: filters.Status,
+                orderByDateAsc: filters.OrderByDateAsc);
+
+            if (tasks == null || !tasks.Any())
+            {
+                return new List<EventTaskResponse>();
+            }
+
+
+            var responseList = new List<EventTaskResponse>();
+            foreach (var task in tasks)
+            {
+                responseList.Add(await _mapper.GetEventTaskResponse(task));
+            }
+
+            return responseList;
+        }
+
+        // Método existente actualizado para usar el nuevo método de filtros
+        public async Task<List<EventTaskResponse>> GetAllTasks(
+            Guid userId,
+            StatusEnum? status,
+            bool orderByDateAsc)
+        {
+            var filters = new EventTaskFilterRequest
+            {
+                Status = status,
+                OrderByDateAsc = orderByDateAsc
+            };
+
+            return await GetTasksWithFilters(userId, filters);
         }
     }
 }

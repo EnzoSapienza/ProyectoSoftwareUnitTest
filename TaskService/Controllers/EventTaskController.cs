@@ -1,8 +1,12 @@
 ﻿using Application.DTOs.Request;
 using Application.DTOs.Response;
+using Application.Exceptions;
 using Application.Interfaces;
+using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace TaskService.Controllers
 {
@@ -39,6 +43,24 @@ namespace TaskService.Controllers
         public async Task<ActionResult<EventTaskResponse>> UpdateEventTask([FromRoute] int id, [FromBody] EventTaskUpdate dto)
         {
             var result = await _service.Update(id, dto);
+            return Ok(result);
+        }
+
+        [HttpGet("filter")]
+        public async Task<ActionResult<EventTaskResponse>> GetTasksWithFilters([FromQuery] EventTaskFilterRequest filters)
+        {
+            var userId = _jwt.GetUserIdFromToken();
+            var result = await this._service.GetTasksWithFilters(userId, filters);
+
+            return Ok(result);
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<EventTaskResponse>> GetAllEventTasks([FromQuery] StatusEnum? status, [FromQuery] bool orderByDateAsc = true)
+        {
+            var userId = _jwt.GetUserIdFromToken();
+            var result = await this._service.GetAllTasks(userId, status, orderByDateAsc);
+
             return Ok(result);
         }
     }

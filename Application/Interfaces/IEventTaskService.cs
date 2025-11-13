@@ -13,5 +13,14 @@ namespace Application.Interfaces
         Task<EventTaskResponse> Update(int id, EventTaskUpdate dto);
 
         Task<Decimal> GetTaskProgress(int eventId);
+
+      
+        Task<List<EventTaskResponse>> GetAllTasks(
+            Guid userId,
+            StatusEnum? status,
+            bool orderByDateAsc);
+        Task<List<EventTaskResponse>> GetTasksWithFilters(
+            Guid userId,
+            EventTaskFilterRequest filters);
     }
 }
