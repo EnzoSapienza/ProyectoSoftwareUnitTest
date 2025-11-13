@@ -17,11 +17,11 @@ namespace TaskService.Controllers
             _jwtService = jwtService;
         }
 
-        [HttpGet("EventTaskProgress")]
-        public async Task<ActionResult<decimal>> GetEventTaskProgress([FromQuery] int eventId)
+        [HttpGet("Event/{id}/Percentage")]
+        public async Task<ActionResult<decimal>> GetEventTaskProgress(int id)
         {
             var organizerId = _jwtService.GetUserIdFromToken();
-            var progress = await _eventTaskService.GetTaskProgress(eventId);
+            var progress = await _eventTaskService.GetTaskProgress(id);
             return Ok(progress);
         }
     }

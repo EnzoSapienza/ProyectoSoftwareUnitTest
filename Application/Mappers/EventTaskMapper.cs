@@ -1,4 +1,7 @@
-﻿using Application.DTOs.Request;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Application.DTOs.Request;
 using Application.DTOs.Response;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
@@ -98,25 +101,44 @@ namespace Application.Mappers
 
         public async Task<List<EventTask>> GetFromBlueprints(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
         {
-            return blueprints.Select(blueprint => new EventTask
+            var result = new List<EventTask>();
+
+            // Precalcular límites en días para evitar ArgumentOutOfRangeException al llamar a AddDays
+            double minAllowed = (DateTime.MinValue - eventDate).TotalDays;
+            double maxAllowed = (DateTime.MaxValue - eventDate).TotalDays;
+
+            foreach (var blueprint in blueprints)
             {
-                OrganizerId = organizerId,
-                EventId = eventId,
-                BlueprintId = blueprint.Id,
-                Name = blueprint.Name,
-                Description = blueprint.Description,
-                DueDate = eventDate.AddDays(-blueprint.DaysBeforeEvent),
-                Status = StatusEnum.Pendiente,
-                Result = string.Empty,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            }).ToList();
+                // Queremos restar blueprint.DaysBeforeEvent días -> delta negativo
+                double delta = -blueprint.DaysBeforeEvent;
+
+                // Clamp para que no salga del rango válido de DateTime
+                double clampedDelta = Math.Min(Math.Max(delta, minAllowed), maxAllowed);
+                DateTime dueDate = eventDate.AddDays(clampedDelta);
+
+                result.Add(new EventTask
+                {
+                    OrganizerId = organizerId,
+                    EventId = eventId,
+                    BlueprintId = blueprint.Id,
+                    Name = blueprint.Name,
+                    Description = blueprint.Description,
+                    DueDate = dueDate,
+                    Status = StatusEnum.Pendiente,
+                    Result = string.Empty,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
+            }
+
+            return result;
         }
 
         public async Task<List<CreateEventTaskResponse>> GetAllCreateResponses(IList<EventTask> entities)
         {
-            var responses = entities.Select(async e => await this.GetCreateEventTaskResponse(e)).ToList();
-            return [.. await Task.WhenAll(responses)];
+            var tasks = entities.Select(e => GetCreateEventTaskResponse(e));
+            var array = await Task.WhenAll(tasks);
+            return array.ToList();
         }
     }
 }
