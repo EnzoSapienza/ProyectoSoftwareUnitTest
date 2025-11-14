@@ -14,16 +14,13 @@ namespace Infrastructrure.HttpRequests
     {
         private readonly IEventApi _api;
 
-        public EventRequest(ILogger<EventRequest> logger, IEventApi api) : base(logger)
-        {
-            this._api = api;
-        }
+        public EventRequest(ILogger<EventRequest> logger, IEventApi api) : base(logger) => this._api = api;
 
         public async Task<EventResponse?> GetEvent(int id)
         {
             return await Fetch(async () =>
             {
-                return await _api.GetEvent(id);
+                return await this._api.GetEvent(id);
             });
         }
 
@@ -31,7 +28,7 @@ namespace Infrastructrure.HttpRequests
         {
             return await Fetch(async () =>
             {
-                return await _api.GetEventType(id);
+                return await this._api.GetEventType(id);
             });
         }
     }
