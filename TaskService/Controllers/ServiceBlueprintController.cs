@@ -21,7 +21,7 @@ namespace TaskService.Controllers
         }
 
         // Crear blueprints para servicios
-    [Authorize]
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<IList<CreateBlueprintResponse>>> Create([FromBody] List<ServiceBlueprintRequest> request)
         {
@@ -33,9 +33,9 @@ namespace TaskService.Controllers
         [ProducesResponseType(typeof(IList<EventTaskResponse>), 200)]
         [ProducesResponseType(typeof(ApiError), 400)]
         [ProducesResponseType(typeof(ApiError), 404)]
-        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetBlueprints([FromBody] List<GetServiceBlueprintRequest> request)
+        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetBlueprints([FromQuery] IEnumerable<int> serviceIds)
         {
-            var result = await this._service.GetServiceBlueprints(request);
+            var result = await this._service.GetServiceBlueprints(serviceIds);
             return Ok(result);
         }
     }

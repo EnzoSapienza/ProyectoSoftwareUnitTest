@@ -14,6 +14,6 @@ namespace Application.Interfaces
 
         Task<IList<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
 
-        Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(List<GetServiceBlueprintRequest> request);
+        Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(IEnumerable<int> serviceIds);
     }
 }

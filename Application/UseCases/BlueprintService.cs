@@ -67,9 +67,9 @@ namespace Application.UseCases
             return tasks;
         }
 
-        public async Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(List<GetServiceBlueprintRequest> request)
+        public async Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(IEnumerable<int> serviceIds)
         {
-            var blueprints = await this._query.GetBlueprints(request.Select(r => r.ServiceId).ToList());
+            var blueprints = await this._query.GetBlueprints(serviceIds);
             return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 

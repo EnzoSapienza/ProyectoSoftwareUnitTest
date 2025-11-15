@@ -37,7 +37,7 @@ namespace Infrastructrure.Query
                 .ToListAsync();
         }
 
-        public async Task<IList<ServiceBlueprint>> GetBlueprints(IList<int> serviceIds, int eventId)
+        public async Task<IList<ServiceBlueprint>> GetBlueprints(IEnumerable<int> serviceIds, int eventId)
         {
             return await _context.TaskBlueprints
                 .OfType<ServiceBlueprint>()
@@ -46,7 +46,7 @@ namespace Infrastructrure.Query
                 .ToListAsync();
         }
 
-        public async Task<IList<ServiceBlueprint>> GetBlueprints(IList<int> serviceIds)
+        public async Task<IList<ServiceBlueprint>> GetBlueprints(IEnumerable<int> serviceIds)
         {
             return await _context.TaskBlueprints
                 .OfType<ServiceBlueprint>()
