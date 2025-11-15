@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs.External
 {
-    public class ServiceResponse
+    public class ContractResponse
     {
-        public int Id { get; set; }
+        public required int ServiceId { get; set; }
     }
 }

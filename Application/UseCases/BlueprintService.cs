@@ -16,7 +16,8 @@ namespace Application.UseCases
         IEventTaskCommand taskCommand,
         IEventTaskMapper taskMapper,
         IJwtService jwtService,
-        IEventRequest eventRequest) : IBlueprintService
+        IEventRequest eventRequest,
+        IServiceRequest serviceRequest) : IBlueprintService
     {
         private readonly IBlueprintQuery _query = query;
         private readonly IBlueprintCommand _command = command;
@@ -24,34 +25,17 @@ namespace Application.UseCases
         private readonly IEventTaskCommand _taskCommand = taskCommand;
         private readonly IEventTaskMapper _taskMapper = taskMapper;
         private readonly IEventRequest _eventRequest = eventRequest;
+        private readonly IServiceRequest _serviceRequest = serviceRequest;
         private readonly IJwtService _jwtService = jwtService;
-
-        public async Task<IList<CreateEventTaskResponse>> CreateByEventType(Guid organizerId, TaskByTypeRequest request)
-        {
-            // TODO: Validación del id del evento y del id del usuario
-            var blueprints = await _query.GetBlueprintsByEventTypeId(request.EventTypeId, request.EventId);
-            throw new NotImplementedException();
-            //return await CreateTasksFromBlueprints(organizerId, blueprints, request.EventId, request.EventDate);
-        }
-
-        public async Task<IList<CreateEventTaskResponse>> CreateByService(Guid organizerId, TaskByServiceRequest request)
-        {
-            // TODO: Validación del id del evento y del id del usuario
-            var blueprints = await _query.GetBlueprintsByServiceIds(request.ServiceIds, request.EventId);
-            throw new NotImplementedException();
-            //return await CreateTasksFromBlueprints(organizerId, blueprints, request.EventId, request.EventDate);
-        }
 
         public async Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<ServiceBlueprintRequest> request)
         {
-            // Extraer el rol del contexto de seguridad
-            // Conocer el rol es responsabilidad de Application, no de Presentation
             var userRole = this._jwtService.GetRoleIdFromToken();
 
             if (userRole != 2)
                 throw new ExceptionBadRequest("Sólo los administradores pueden crear blueprints.");
 
-            // TODO: Validar que los servicios existan
+            var services = this._serviceRequest.GetServices(request.Select(s => s.AssociatedServiceId).ToList());
 
             var blueprints = await this._mapper.GetAllServiceBlueprints(request);
             await this._command.AddRangeAsync(blueprints);
@@ -63,16 +47,16 @@ namespace Application.UseCases
             var eventResponse = await this._eventRequest.GetEvent(request.EventId);
 
             if (eventResponse == null)
-                throw new ExceptionNotFound("El evento especificado no existe.");
+                throw new ExceptionNotFound("El evento especificado no se encontró.");
 
             if (eventResponse.OrganizerId != organizerId)
                 throw new ExceptionBadRequest("El evento no le pertenece al usuario.");
 
             var tasks = new List<CreateEventTaskResponse>();
 
-            if (eventResponse.Services.Count > 0)
+            if (eventResponse.Contracts.Count > 0)
             {
-                var serviceIds = eventResponse.Services.Select(s => s.Id).ToList();
+                var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId).ToList();
                 var serviceBlueprints = await this._query.GetBlueprintsByServiceIds(serviceIds, request.EventId);
                 tasks.AddRange(await CreateTasksFromBlueprints(organizerId, serviceBlueprints, eventResponse));
             }

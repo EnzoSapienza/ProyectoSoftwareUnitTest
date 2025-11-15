@@ -20,13 +20,6 @@ namespace TaskService.Controllers
             _jwtService = jwtService;
         }
 
-        // Crea tareas a partir del tipo de evento (blueprints por tipo)
-        [HttpPost("Task")]
-        public async Task<ActionResult<IList<EventTaskResponse>>> CreateByEventType([FromBody] TaskByTypeRequest request)
-        {
-            var organizerId = _jwtService.GetUserIdFromToken();
-            var result = await _service.CreateByEventType(organizerId, request);
-            return StatusCode(201, result);
-        }
+        
     }
 }
