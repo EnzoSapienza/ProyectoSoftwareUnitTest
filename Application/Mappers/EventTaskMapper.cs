@@ -11,7 +11,7 @@ namespace Application.Mappers
 {
     public class EventTaskMapper : IEventTaskMapper
     {
-        public async Task<EventTask> GetEventTaskEntity(Guid organizerId, EventTaskRequest request)
+        public async Task<EventTask> GetEventTask(Guid organizerId, EventTaskRequest request)
         {
             return new EventTask
             {
@@ -99,7 +99,7 @@ namespace Application.Mappers
             return entity;
         }
 
-        public async Task<List<EventTask>> GetFromBlueprints(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
+        public async Task<List<EventTask>> GetAllTasks(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
         {
             var result = new List<EventTask>();
 

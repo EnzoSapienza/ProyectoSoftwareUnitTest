@@ -29,14 +29,5 @@ namespace TaskService.Controllers
             var result = await _service.CreateServiceBlueprint(request);
             return StatusCode(201, result);
         }
-
-        // Crea tareas a partir de blueprints asociados a servicios
-        [HttpPost("Task")]
-        public async Task<ActionResult<IList<EventTaskResponse>>> CreateByService([FromBody] TaskByServiceRequest request)
-        {
-            var organizerId = _jwtService.GetUserIdFromToken();
-            var result = await _service.CreateByService(organizerId, request);
-            return StatusCode(201, result);
-        }
     }
 }

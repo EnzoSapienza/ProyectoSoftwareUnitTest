@@ -35,7 +35,7 @@ namespace Application.UseCases
 
             // TODO: Implementar comprobación de si existe el evento del EventId
 
-            var eventTask = await this._mapper.GetEventTaskEntity(organizerId,request);
+            var eventTask = await this._mapper.GetEventTask(organizerId,request);
             await this._command.InsertEventTask(eventTask);
             return await this._mapper.GetCreateEventTaskResponse(eventTask);
         }

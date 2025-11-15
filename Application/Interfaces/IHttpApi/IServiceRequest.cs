@@ -9,6 +9,6 @@ namespace Application.Interfaces.IHttpApi
 {
     public interface IServiceRequest
     {
-        Task<List<ServiceResponse>> GetServices(List<int> serviceIds);
+        Task<List<ContractResponse>> GetServices(List<int> serviceIds);
     }
 }

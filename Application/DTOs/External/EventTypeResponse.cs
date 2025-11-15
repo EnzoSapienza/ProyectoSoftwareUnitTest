@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs.External
 {
-    public class ServiceResponse
+    public class EventTypeResponse
     {
         public int Id { get; set; }
+
     }
 }
