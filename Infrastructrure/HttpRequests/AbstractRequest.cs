@@ -9,7 +9,7 @@ namespace Infrastructure.HttpRequest
         protected ILogger<TSelf> _logger = logger;
 
 
-        protected virtual async Task HandleResponse<T>(ApiResponse<T> response)
+        protected virtual void HandleResponse<T>(ApiResponse<T> response)
         {
             if (!response.IsSuccessStatusCode)
             {
@@ -28,9 +28,19 @@ namespace Infrastructure.HttpRequest
 
         protected virtual async Task<T?> Fetch<T>(Func<Task<ApiResponse<T>>> action)
         {
-            var response = await action();
-            await HandleResponse(response);
-            return response.Content;
+            try
+            {
+                var response = await action();
+                HandleResponse(response);
+                return response.Content;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or OperationCanceledException)
+            {
+                // En caso de error de red, se evita propagar la excepción
+                // El servicio que cosume esta clase debe manejar la ausencia de datos
+                this._logger.LogError(ex, "Excepción al realizar consulta HTTPS: {Message}", ex.Message);
+                return default;
+            }
         }
     }
 }
