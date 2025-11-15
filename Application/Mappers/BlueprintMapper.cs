@@ -34,5 +34,39 @@ namespace Application.Mappers
                 AssociatedServiceId = r.AssociatedServiceId,
             }).ToList();
         }
+
+        public TaskBlueprintResponse GetTaskBlueprintResponse(EventBlueprint blueprint)
+        {
+            return new TaskBlueprintResponse
+            {
+                Id = blueprint.Id,
+                Name = blueprint.Name,
+                Description = blueprint.Description,
+                AssociatedTypeId = blueprint.AssociatedTypeId,
+                DaysBeforeEvent = blueprint.DaysBeforeEvent
+            };
+        }
+
+        public TaskBlueprintResponse GetTaskBlueprintResponse(ServiceBlueprint blueprint)
+        {
+            return new TaskBlueprintResponse
+            {
+                Id = blueprint.Id,
+                Name = blueprint.Name,
+                Description = blueprint.Description,
+                AssociatedServiceId = blueprint.AssociatedServiceId,
+                DaysBeforeEvent = blueprint.DaysBeforeEvent
+            };
+        }
+
+        public TaskBlueprintResponse GetTaskBlueprintResponse(TaskBlueprint blueprint)
+        {
+            return GetTaskBlueprintResponse((dynamic)blueprint);
+        }
+
+        public List<TaskBlueprintResponse> GetAllTaskBlueprintResponse(IEnumerable<TaskBlueprint> blueprints)
+        {
+            return blueprints.Select(GetTaskBlueprintResponse).ToList();
+        }
     }
 }

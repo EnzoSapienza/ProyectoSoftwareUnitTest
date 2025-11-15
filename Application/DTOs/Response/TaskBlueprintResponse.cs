@@ -12,5 +12,7 @@ namespace Application.DTOs.Response
         public string Name { get; set; }
         public string? Description { get; set; }
         public int? AssociatedServiceId { get; set; }
+        public int? AssociatedTypeId { get; set; }
+        public int DaysBeforeEvent { get; internal set; }
     }
 }

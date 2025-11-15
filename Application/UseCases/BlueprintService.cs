@@ -57,14 +57,20 @@ namespace Application.UseCases
             if (eventResponse.Contracts.Count > 0)
             {
                 var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId).ToList();
-                var serviceBlueprints = await this._query.GetBlueprintsByServiceIds(serviceIds, request.EventId);
+                var serviceBlueprints = await this._query.GetBlueprints(serviceIds, request.EventId);
                 tasks.AddRange(await CreateTasksFromBlueprints(organizerId, serviceBlueprints, eventResponse));
             }
 
-            var typeBlueprints = await this._query.GetBlueprintsByEventTypeId(eventResponse.EventType.Id, request.EventId);
+            var typeBlueprints = await this._query.GetBlueprints(eventResponse.EventType.Id, request.EventId);
             tasks.AddRange(await CreateTasksFromBlueprints(organizerId, typeBlueprints, eventResponse));
 
             return tasks;
+        }
+
+        public async Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(List<GetServiceBlueprintRequest> request)
+        {
+            var blueprints = await this._query.GetBlueprints(request.Select(r => r.ServiceId).ToList());
+            return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 
         // Nota: IEnumerable<T> para evitar problemas de invariancia con IList<T>

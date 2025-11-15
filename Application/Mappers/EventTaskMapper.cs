@@ -9,8 +9,10 @@ using Domain.Enums;
 
 namespace Application.Mappers
 {
-    public class EventTaskMapper : IEventTaskMapper
+    public class EventTaskMapper (IBlueprintMapper blueprintMapper): IEventTaskMapper
     {
+        private readonly IBlueprintMapper _blueprintMapper = blueprintMapper;
+
         public async Task<EventTask> GetEventTask(Guid organizerId, EventTaskRequest request)
         {
             return new EventTask
@@ -71,13 +73,9 @@ namespace Application.Mappers
                 UpdatedAt = entity.UpdatedAt,
 
                 // Incluir Blueprint y TaskReferences
-                Blueprint = entity.Blueprint != null ? new TaskBlueprintResponse
-                {
-                    Id = entity.Blueprint.Id,
-                    Name = entity.Blueprint.Name,
-                    Description = entity.Blueprint.Description,
-                } : null,
-
+                Blueprint = entity.Blueprint == null ? null :
+                    this._blueprintMapper.GetTaskBlueprintResponse(entity.Blueprint),
+                
                 TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
                 {
                     Id = tr.Id,

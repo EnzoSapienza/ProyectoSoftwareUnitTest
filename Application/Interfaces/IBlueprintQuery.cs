@@ -9,8 +9,12 @@ namespace Application.Interfaces
 {
     public interface IBlueprintQuery
     {
-        Task<IList<ServiceBlueprint>> GetBlueprintsByServiceIds(IList<int> serviceIds, int eventId);
+        Task<IList<ServiceBlueprint>> GetBlueprints(IList<int> serviceIds, int eventId);
 
-        Task<IList<EventBlueprint>> GetBlueprintsByEventTypeId(int eventTypeId, int eventId);
+        Task<IList<ServiceBlueprint>> GetBlueprints(IList<int> serviceIds);
+
+        Task<IList<EventBlueprint>> GetBlueprints(int eventTypeId, int eventId);
+
+        Task<IList<EventBlueprint>> GetBlueprints(int eventTypeId);
     }
 }
