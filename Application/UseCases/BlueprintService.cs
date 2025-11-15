@@ -1,11 +1,11 @@
-﻿using Application.DTOs.Request;
+﻿using Application.DTOs.External;
+using Application.DTOs.Request;
 using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IHttpApi;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
-using System.Security.Authentication;
 
 namespace Application.UseCases
 {

@@ -1,4 +1,5 @@
-﻿using Application.DTOs.Response;
+﻿using Application.DTOs.External;
+using Application.DTOs.Response;
 using Application.Interfaces.IHttpApi;
 using Infrastructure.HttpRequest;
 using Microsoft.Extensions.Logging;

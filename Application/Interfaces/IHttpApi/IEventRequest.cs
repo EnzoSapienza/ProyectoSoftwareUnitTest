@@ -1,4 +1,4 @@
-﻿using Application.DTOs.Response;
+﻿using Application.DTOs.External;
 
 namespace Application.Interfaces.IHttpApi
 {
