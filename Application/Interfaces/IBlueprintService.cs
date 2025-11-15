@@ -15,5 +15,7 @@ namespace Application.Interfaces
         Task<IList<CreateEventTaskResponse>> CreateByService(Guid organizerId, TaskByServiceRequest request);
 
         Task<IList<CreateEventTaskResponse>> CreateByEventType(Guid organizerId, TaskByTypeRequest request);
+
+        Task<IList<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
     }
 }

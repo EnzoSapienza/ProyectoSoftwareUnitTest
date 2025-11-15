@@ -21,7 +21,7 @@ namespace Infrastructure.HttpRequest
                 }
                 catch { /* Ignorar */ }
 
-                _logger.LogError("Error al realizar consulta HTTPS. StatusCode: {StatusCode}, Content: {Content}",
+                _logger.LogError("Error al realizar consulta HTTPS. StatusCode: {StatusCode}, Content: {errorBody}",
                     response.StatusCode, errorBody);
             }
         }

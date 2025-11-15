@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Application.DTOs.External;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,11 +14,9 @@ namespace Application.DTOs.Response
         public required Guid OrganizerId { get; set; }
         public required string Status { get; set; }
         
-        public EventTypeResponse? EventType { get; set; }
-    }
-    public class EventTypeResponse
-    {
-        public int Id { get; set; }
+        public required EventTypeResponse EventType { get; set; }
 
+        public required List<ServiceResponse> Services { get; set; }
     }
+    
 }
