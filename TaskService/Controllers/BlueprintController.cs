@@ -26,15 +26,5 @@ namespace TaskService.Controllers
             var result = await this._service.CreateTasks(organizerId, request);
             return StatusCode(201, result);
         }
-
-        [HttpGet]
-        [ProducesResponseType(typeof(IList<EventTaskResponse>), 200)]
-        [ProducesResponseType(typeof(ApiError), 400)]
-        [ProducesResponseType(typeof(ApiError), 404)]
-        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetBlueprints([FromBody] List<GetServiceBlueprintRequest> request)
-        {
-            var result = await this._service.GetServiceBlueprints(request);
-            return Ok(result);
-        }
     }
 }
