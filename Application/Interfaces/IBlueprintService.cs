@@ -10,10 +10,12 @@ namespace Application.Interfaces
 {
     public interface IBlueprintService
     {
-        Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<ServiceBlueprintRequest> request);
+        Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<CreateBlueprintRequest> request);
 
         Task<IList<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
 
-        Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(IEnumerable<int> serviceIds);
+        Task<IList<TaskBlueprintResponse>> GetEventBlueprints(int eventTypeId);
+        
+        Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(int serviceIds);
     }
 }

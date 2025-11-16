@@ -24,14 +24,14 @@ namespace Application.Mappers
             }).ToList();
         }
 
-        public async Task<List<ServiceBlueprint>> GetAllServiceBlueprints(IEnumerable<ServiceBlueprintRequest> request)
+        public async Task<List<ServiceBlueprint>> GetAllServiceBlueprints(IEnumerable<CreateBlueprintRequest> request)
         {
             return request.Select(r => new ServiceBlueprint
             {
                 Name = r.Name,
                 Description = r.Description,
                 DaysBeforeEvent = r.DaysBeforeEvent,
-                AssociatedServiceId = r.AssociatedServiceId,
+                AssociatedServiceId = r.AssociatedResourceId,
             }).ToList();
         }
 

@@ -11,48 +11,39 @@ using System.Threading.Tasks;
 
 namespace Infrastructrure.Query
 {
-    public class BlueprintQuery : IBlueprintQuery
+    public class BlueprintQuery(TaskDbContext context) : IBlueprintQuery
     {
-        private readonly TaskDbContext _context;
-        public BlueprintQuery(TaskDbContext context)
-        {
-            _context = context;
-        }
+        private readonly TaskDbContext _context = context;
 
-        public async Task<IList<EventBlueprint>> GetBlueprints(int eventTypeId, int eventId)
+        public async Task<IList<EventBlueprint>> GetEventBlueprints(int eventTypeId, int eventId = -1)
         {
-            return await _context.TaskBlueprints
-                .OfType<EventBlueprint>()
-                .AsNoTracking()
-                .Where(tb => tb.AssociatedTypeId == eventTypeId && !tb.EventTasks.Any(et => et.EventId == eventId))
+            return await GetBlueprints<EventBlueprint>(eventId)
+                .Where(sb => sb.AssociatedTypeId == eventTypeId)
                 .ToListAsync();
         }
 
-        public async Task<IList<EventBlueprint>> GetBlueprints(int eventTypeId)
+        public async Task<IList<ServiceBlueprint>> GetServiceBlueprints(int serviceId, int eventId = -1)
         {
-            return await _context.TaskBlueprints
-                .OfType<EventBlueprint>()
-                .AsNoTracking()
-                .Where(tb => tb.AssociatedTypeId == eventTypeId)
+            return await GetBlueprints<ServiceBlueprint>(eventId)
+                .Where(sb => sb.AssociatedServiceId == serviceId)
                 .ToListAsync();
         }
 
-        public async Task<IList<ServiceBlueprint>> GetBlueprints(IEnumerable<int> serviceIds, int eventId)
+        public async Task<IList<ServiceBlueprint>> GetServiceBlueprints(IEnumerable<int> serviceIds, int eventId = -1)
         {
-            return await _context.TaskBlueprints
-                .OfType<ServiceBlueprint>()
-                .AsNoTracking()
-                .Where(tb => serviceIds.Contains(tb.AssociatedServiceId) && !tb.EventTasks.Any(et => et.EventId == eventId))
+            return await GetBlueprints<ServiceBlueprint>(eventId)
+                .Where(sb => serviceIds.Contains(sb.AssociatedServiceId))
                 .ToListAsync();
         }
 
-        public async Task<IList<ServiceBlueprint>> GetBlueprints(IEnumerable<int> serviceIds)
+        private IQueryable<T> GetBlueprints<T>(int eventId)
+            where T : TaskBlueprint
         {
-            return await _context.TaskBlueprints
-                .OfType<ServiceBlueprint>()
+            return _context.TaskBlueprints
+                .OfType<T>()
                 .AsNoTracking()
-                .Where(tb => serviceIds.Contains(tb.AssociatedServiceId))
-                .ToListAsync();
+                .Where(tb => !tb.EventTasks.Any(et => et.EventId == eventId));
         }
+
     }
 }

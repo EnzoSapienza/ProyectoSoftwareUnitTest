@@ -11,7 +11,7 @@ namespace Application.Interfaces.IMappers
 {
     public interface IBlueprintMapper
     {
-        Task<List<ServiceBlueprint>> GetAllServiceBlueprints(IEnumerable<ServiceBlueprintRequest> request);
+        Task<List<ServiceBlueprint>> GetAllServiceBlueprints(IEnumerable<CreateBlueprintRequest> request);
         Task<List<CreateBlueprintResponse>> GetAllCreateResponses(IEnumerable<ServiceBlueprint> blueprints);
         TaskBlueprintResponse GetTaskBlueprintResponse(EventBlueprint blueprint);
         TaskBlueprintResponse GetTaskBlueprintResponse(ServiceBlueprint blueprint);

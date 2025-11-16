@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs.Request
 {
-    public class ServiceBlueprintRequest
+    public class CreateBlueprintRequest
     {
-        public required int AssociatedServiceId { get; set; }
+        public required int AssociatedResourceId { get; set; }
 
         public required string Name { get; set; }
 

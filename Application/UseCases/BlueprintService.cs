@@ -28,14 +28,14 @@ namespace Application.UseCases
         private readonly IServiceRequest _serviceRequest = serviceRequest;
         private readonly IJwtService _jwtService = jwtService;
 
-        public async Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<ServiceBlueprintRequest> request)
+        public async Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<CreateBlueprintRequest> request)
         {
             var userRole = this._jwtService.GetRoleIdFromToken();
 
             if (userRole != 2)
                 throw new ExceptionBadRequest("Sólo los administradores pueden crear blueprints.");
 
-            var services = this._serviceRequest.GetServices(request.Select(s => s.AssociatedServiceId).ToList());
+            var services = this._serviceRequest.GetServices(request.Select(s => s.AssociatedResourceId).ToList());
 
             var blueprints = await this._mapper.GetAllServiceBlueprints(request);
             await this._command.AddRangeAsync(blueprints);
@@ -52,24 +52,36 @@ namespace Application.UseCases
             if (eventResponse.OrganizerId != organizerId)
                 throw new ExceptionBadRequest("El evento no le pertenece al usuario.");
 
-            var tasks = new List<CreateEventTaskResponse>();
+            List<CreateEventTaskResponse> tasks = [];
 
             if (eventResponse.Contracts.Count > 0)
             {
                 var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId).ToList();
-                var serviceBlueprints = await this._query.GetBlueprints(serviceIds, request.EventId);
+                var serviceBlueprints = await this._query.GetServiceBlueprints(serviceIds, request.EventId);
                 tasks.AddRange(await CreateTasksFromBlueprints(organizerId, serviceBlueprints, eventResponse));
             }
 
-            var typeBlueprints = await this._query.GetBlueprints(eventResponse.EventType.Id, request.EventId);
+            var typeBlueprints = await this._query.GetServiceBlueprints(eventResponse.EventType.Id, request.EventId);
             tasks.AddRange(await CreateTasksFromBlueprints(organizerId, typeBlueprints, eventResponse));
 
             return tasks;
         }
 
-        public async Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(IEnumerable<int> serviceIds)
+        public async Task<IList<TaskBlueprintResponse>> GetEventBlueprints(int eventTypeId)
         {
-            var blueprints = await this._query.GetBlueprints(serviceIds);
+            if (eventTypeId <= 0)
+                throw new ExceptionBadRequest("El ID del tipo de evento es inválido.");
+
+            var blueprints = await this._query.GetEventBlueprints(eventTypeId);
+            return this._mapper.GetAllTaskBlueprintResponse(blueprints);
+        }
+
+        public async Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(int serviceIds)
+        {
+            if (serviceIds <= 0)
+                throw new ExceptionBadRequest("El ID del tipo de servicio es inválido.");
+
+            var blueprints = await this._query.GetServiceBlueprints(serviceIds);
             return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 
