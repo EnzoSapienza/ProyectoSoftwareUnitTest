@@ -34,15 +34,15 @@ namespace TaskService.Controllers
         [HttpGet]
         [ProducesResponseType(typeof(IList<List<TaskBlueprintResponse>>), 201)]
         [ProducesResponseType(typeof(ApiError), 400)]
-        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetAllEventBlueprints([FromQuery] BlueprintType type, [FromQuery] int ReferenceId)
+        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetAllEventBlueprints([FromQuery] BlueprintType type, [FromQuery] int referenceId)
         {
             switch (type)
             {
                 case BlueprintType.service:
-                    var eventBlueprints = await this._service.GetEventBlueprints(ReferenceId);
+                    var eventBlueprints = await this._service.GetEventBlueprints(referenceId);
                     return Ok(eventBlueprints);
                 case BlueprintType.eventType:
-                    var serviceBlueprints = await this._service.GetServiceBlueprints(ReferenceId);
+                    var serviceBlueprints = await this._service.GetServiceBlueprints(referenceId);
                     return Ok(serviceBlueprints);
                 default:
                     throw new ExceptionBadRequest("Tipo de Blueprint inesperado");
