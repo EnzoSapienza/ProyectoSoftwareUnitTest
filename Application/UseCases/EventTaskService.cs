@@ -4,13 +4,6 @@ using Application.DTOs.Response;
 using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IMappers;
-using Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Application.Interfaces.IMappers;
 using Domain.Enums;
 
 namespace Application.UseCases

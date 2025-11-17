@@ -1,5 +1,4 @@
 ﻿using Application.Exceptions;
-using Application.Interfaces;
 using System.Text.Json;
 
 namespace Template.Middleware
@@ -19,21 +18,13 @@ namespace Template.Middleware
             {
                 await _next(context);
             }
-            catch (ExceptionBadRequest ex)
+            catch (AbstractException ex)
             {
-                await Handle(context, 400, ex.Message);
-            }
-            catch (ExceptionConflict ex)
-            {
-                await Handle(context, 409, ex.Message);
-            }
-            catch (ExceptionNotFound ex)
-            {
-                await Handle(context, 404, ex.Message);
+                await Handle(context, ex.StatusCode, ex.Message);
             }
             catch (Exception ex)
             {
-                await Handle(context, 500, "Error interno del servidor");
+                await Handle(context, 500, "Error interno del servidor: " + ex.Message);
             }
         }
 

@@ -1,5 +1,4 @@
-﻿using Application.DTOs.Response;
-using Domain.Entities;
+﻿using Domain.Entities;
 using Domain.Enums;
 
 namespace Application.Interfaces
