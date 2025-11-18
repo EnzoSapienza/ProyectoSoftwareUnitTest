@@ -4,6 +4,7 @@ namespace Application.Interfaces
 {
     public interface IBlueprintQuery
     {
+        Task<TaskBlueprint?> GetBlueprint(int id);
         Task<IList<EventBlueprint>> GetEventBlueprints(int eventTypeId, int eventId = -1);
 
         Task<IList<ServiceBlueprint>> GetServiceBlueprints(int serviceId, int eventId = -1);

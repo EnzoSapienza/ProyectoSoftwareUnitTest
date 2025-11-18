@@ -99,6 +99,19 @@ namespace Application.UseCases
             return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 
+        public async Task UpdateBlueprint(int id, UpdateBlueprintRequest request, int userRole)
+        {
+            if (userRole != 2)
+                throw new ExceptionForbidden("Se requieren permisos de administrador.");
+
+            var blueprint = await this._query.GetBlueprint(id)
+                ?? throw new ExceptionNotFound("Blueprint no encontrado");
+
+            blueprint = this._mapper.UpdateBlueprint(blueprint, request);
+
+            await this._command.SaveChanges();
+        }
+
         // Nota: IEnumerable<T> para evitar problemas de invariancia con List<T>
         private async Task<IEnumerable<CreateEventTaskResponse>> CreateTasksFromBlueprints(Guid organizerId, IEnumerable<TaskBlueprint> blueprints, EventResponse eventResponse)
         {

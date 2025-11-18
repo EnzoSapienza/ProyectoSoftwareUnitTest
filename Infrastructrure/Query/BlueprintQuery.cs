@@ -2,12 +2,18 @@
 using Domain.Entities;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace Infrastructrure.Query
 {
     public class BlueprintQuery(TaskDbContext context) : IBlueprintQuery
     {
         private readonly TaskDbContext _context = context;
+
+        public async Task<TaskBlueprint?> GetBlueprint(int id)
+        {
+            return await this._context.TaskBlueprints.FirstOrDefaultAsync(t => t.Id == id);
+        }
 
         public async Task<IList<EventBlueprint>> GetEventBlueprints(int eventTypeId, int eventId = -1)
         {

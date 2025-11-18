@@ -71,5 +71,13 @@ namespace Application.Mappers
             return blueprints.Select(GetTaskBlueprintResponse);
         }
 
+        public TaskBlueprint UpdateBlueprint(TaskBlueprint blueprint, UpdateBlueprintRequest request)
+        {
+            blueprint.Name = request.Name ?? blueprint.Name;
+            blueprint.Description = request.Description ?? blueprint.Description;
+            blueprint.DaysBeforeEvent = request.DaysBeforeEvent ?? blueprint.DaysBeforeEvent;
+
+            return blueprint;
+        }
     }
 }

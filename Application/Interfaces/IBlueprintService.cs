@@ -15,5 +15,6 @@ namespace Application.Interfaces
         Task<IEnumerable<TaskBlueprintResponse>> GetEventBlueprints(int eventTypeId);
         
         Task<IEnumerable<TaskBlueprintResponse>> GetServiceBlueprints(int serviceIds);
+        Task UpdateBlueprint(int id, UpdateBlueprintRequest request, int userRole);
     }
 }

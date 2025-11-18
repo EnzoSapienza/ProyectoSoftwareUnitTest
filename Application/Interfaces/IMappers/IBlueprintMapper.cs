@@ -13,5 +13,6 @@ namespace Application.Interfaces.IMappers
         IEnumerable<IdResponse> GetAllCreateResponses(IEnumerable<TaskBlueprint> blueprints);
         TaskBlueprintResponse GetTaskBlueprintResponse(TaskBlueprint blueprint);
         IEnumerable<TaskBlueprintResponse> GetAllTaskBlueprintResponse(IEnumerable<TaskBlueprint> blueprints);
+        TaskBlueprint UpdateBlueprint(TaskBlueprint blueprint, UpdateBlueprintRequest request);
     }
 }

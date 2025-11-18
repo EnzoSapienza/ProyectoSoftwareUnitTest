@@ -76,5 +76,18 @@ namespace TaskService.Controllers
                     throw new ExceptionBadRequest("Tipo de Blueprint inesperado");
             }
         }
+
+        [HttpPatch("{id}")]
+        [Authorize]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> UpdateBlueprint(int id, [FromBody] UpdateBlueprintRequest request)
+        {
+            if (id <= 0)
+                throw new ExceptionBadRequest("El Id de Blueprint es invalido");
+            var userRole = this._jwtService.GetRoleIdFromToken();
+            await _service.UpdateBlueprint(id, request, userRole);
+            return NoContent();
+        }
     }
 }
