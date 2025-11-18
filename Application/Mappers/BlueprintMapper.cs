@@ -1,5 +1,5 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
+﻿using Application.DTOs.Blueprint.Request;
+using Application.DTOs.Blueprint.Response;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
 
@@ -7,30 +7,36 @@ namespace Application.Mappers
 {
     public class BlueprintMapper : IBlueprintMapper
     {
-        public async Task<List<CreateBlueprintResponse>> GetAllCreateResponses(IEnumerable<ServiceBlueprint> blueprints)
+        public IEnumerable<IdResponse> GetAllCreateResponses(IEnumerable<TaskBlueprint> blueprints)
         {
-            return blueprints.Select(b => new CreateBlueprintResponse
+            return blueprints.Select(b => new IdResponse
             {
-                Id = b.Id,
-                Name = b.Name,
-                Description = b.Description,
-                DaysBeforeEvent = b.DaysBeforeEvent,
-                ServiceId = b.AssociatedServiceId,
-            }).ToList();
+                Id = b.Id
+            });
         }
 
-        public async Task<List<ServiceBlueprint>> GetAllServiceBlueprints(IEnumerable<CreateBlueprintRequest> request)
+        public IEnumerable<ServiceBlueprint> GetAllServiceBlueprints(CreateBlueprintRequest request)
         {
-            return request.Select(r => new ServiceBlueprint
+            return request.BlueprintsData.Select(r => new ServiceBlueprint
             {
                 Name = r.Name,
                 Description = r.Description,
                 DaysBeforeEvent = r.DaysBeforeEvent,
-                AssociatedServiceId = r.AssociatedResourceId,
-            }).ToList();
+                AssociatedServiceId = request.AssociatedResourceId,
+            });
+        }
+        public IEnumerable<EventBlueprint> GetAllEventBlueprints(CreateBlueprintRequest request)
+        {
+            return request.BlueprintsData.Select(r => new EventBlueprint
+            {
+                Name = r.Name,
+                Description = r.Description,
+                DaysBeforeEvent = r.DaysBeforeEvent,
+                AssociatedTypeId = request.AssociatedResourceId,
+            });
         }
 
-        public TaskBlueprintResponse GetTaskBlueprintResponse(EventBlueprint blueprint)
+        private TaskBlueprintResponse GetTaskBlueprintResponse(EventBlueprint blueprint)
         {
             return new TaskBlueprintResponse
             {
@@ -42,7 +48,7 @@ namespace Application.Mappers
             };
         }
 
-        public TaskBlueprintResponse GetTaskBlueprintResponse(ServiceBlueprint blueprint)
+        private TaskBlueprintResponse GetTaskBlueprintResponse(ServiceBlueprint blueprint)
         {
             return new TaskBlueprintResponse
             {
@@ -59,9 +65,10 @@ namespace Application.Mappers
             return GetTaskBlueprintResponse((dynamic)blueprint);
         }
 
-        public List<TaskBlueprintResponse> GetAllTaskBlueprintResponse(IEnumerable<TaskBlueprint> blueprints)
+        public IEnumerable<TaskBlueprintResponse> GetAllTaskBlueprintResponse(IEnumerable<TaskBlueprint> blueprints)
         {
-            return blueprints.Select(GetTaskBlueprintResponse).ToList();
+            return blueprints.Select(GetTaskBlueprintResponse);
         }
+
     }
 }

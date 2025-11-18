@@ -23,6 +23,6 @@ namespace Domain.Entities
         [Column("days_before_event")]
         public int DaysBeforeEvent { get; set; }
 
-        public IList<EventTask>? EventTasks { get; set; }
+        public ICollection<EventTask>? EventTasks { get; set; }
     }
 }

@@ -6,7 +6,7 @@ namespace Application.Interfaces
     {
         Task InsertEventTask(EventTask eventTask);
 
-        Task InsertRangeEventTasks(IList<EventTask> eventTasks);
+        Task InsertRangeEventTasks(IEnumerable<EventTask> eventTasks);
         Task Update(EventTask eventTask);
     }
 }

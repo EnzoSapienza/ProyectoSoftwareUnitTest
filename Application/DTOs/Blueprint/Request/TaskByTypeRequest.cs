@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 
-namespace Application.DTOs.Request
+namespace Application.DTOs.Blueprint.Request
 {
     public class TaskByTypeRequest
     {

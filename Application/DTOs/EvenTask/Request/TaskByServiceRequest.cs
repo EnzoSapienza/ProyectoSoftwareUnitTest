@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 
-namespace Application.DTOs.Request
+namespace Application.DTOs.EvenTask.Request
 {
     public class TaskByServiceRequest
     {

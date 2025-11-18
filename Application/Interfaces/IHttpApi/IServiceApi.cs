@@ -5,7 +5,10 @@ namespace Application.Interfaces.IHttpApi
 {
     public interface IServiceApi
     {
+        [Get("/Service/{id}")]
+        Task<ApiResponse<ContractResponse?>> GetService(int id);
+
         [Get("/Service")]
-        Task<ApiResponse<List<ContractResponse>>> GetServices([Body] List<int> request);
+        Task<ApiResponse<IEnumerable<ContractResponse>>> GetServices([Body] IEnumerable<int> request);
     }
 }

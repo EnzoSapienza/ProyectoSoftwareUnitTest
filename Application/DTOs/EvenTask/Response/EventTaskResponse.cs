@@ -1,6 +1,6 @@
 ﻿using Domain.Enums;
 
-namespace Application.DTOs.Response
+namespace Application.DTOs.EvenTask.Response
 {
     public class EventTaskResponse
     {

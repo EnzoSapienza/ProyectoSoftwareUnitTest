@@ -6,7 +6,7 @@
         public required DateTime EventDate { get; set; }
         public required Guid OrganizerId { get; set; }
         
-        public required EventTypeResponse EventType { get; set; }
+        public required IdResponse EventType { get; set; }
 
         public required List<ContractResponse> Contracts { get; set; }
     }

@@ -65,6 +65,6 @@ namespace Domain.Entities
 
         public TaskBlueprint? Blueprint { get; set; }
 
-        public IList<TaskReference>? TaskReferences { get; set; }
+        public ICollection<TaskReference>? TaskReferences { get; set; }
     }
 }

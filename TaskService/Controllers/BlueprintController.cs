@@ -1,5 +1,6 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
+﻿using Application.DTOs.Blueprint.Request;
+using Application.DTOs.Blueprint.Response;
+using Application.DTOs.EvenTask.Response;
 using Application.Exceptions;
 using Application.Interfaces;
 using Domain.Enums;
@@ -16,26 +17,29 @@ namespace TaskService.Controllers
         private readonly IJwtService _jwtService = jwtService;
 
         // Crea tareas correspondientes al eventId
-        [HttpPost("Task")]
-        [ProducesResponseType(typeof(IList<EventTaskResponse>), 201)]
-        [ProducesResponseType(typeof(ApiError), 400)]
-        [ProducesResponseType(typeof(ApiError), 404)]
         [Authorize]
-        public async Task<ActionResult<IList<EventTaskResponse>>> CreateTask([FromBody] TaskByBlueprintRequest request)
+        [HttpPost("Task")]
+        [ProducesResponseType(typeof(IEnumerable<EventTaskResponse>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<IEnumerable<EventTaskResponse>>> CreateTask([FromBody] TaskByBlueprintRequest request)
         {
             var organizerId = this._jwtService.GetUserIdFromToken();
             var result = await this._service.CreateTasks(organizerId, request);
             return StatusCode(201, result);
         }
 
-        // EventBlueprints
-        // Acá va el POST("EventBlueprint")
 
         [HttpGet]
-        [ProducesResponseType(typeof(IList<List<TaskBlueprintResponse>>), 201)]
-        [ProducesResponseType(typeof(ApiError), 400)]
-        public async Task<ActionResult<List<TaskBlueprintResponse>>> GetAllEventBlueprints([FromQuery] BlueprintType type, [FromQuery] int referenceId)
+        [ProducesResponseType(typeof(IEnumerable<TaskBlueprintResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<IEnumerable<TaskBlueprintResponse>>> GetAllEventBlueprints([FromQuery] BlueprintType type, [FromQuery] int referenceId)
         {
+            if (referenceId <= 0)
+                throw new ExceptionBadRequest("El id referenciado debe ser mayor a 0.");
+
             switch (type)
             {
                 case BlueprintType.service:
@@ -49,20 +53,24 @@ namespace TaskService.Controllers
             }
         }
 
-        [Authorize]
         [HttpPost]
-        [ProducesResponseType(typeof(IList<CreateBlueprintResponse>), 201)]
-        [ProducesResponseType(typeof(ApiError), 400)]
-        [ProducesResponseType(typeof(ApiError), 404)]
-        public async Task<ActionResult<IList<CreateBlueprintResponse>>> Create([FromQuery] BlueprintType type, [FromBody] List<CreateBlueprintRequest> request)
+        [Authorize]
+        [ProducesResponseType(typeof(IEnumerable<IdResponse>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
+        public async Task<ActionResult<IEnumerable<IdResponse>>> CreateBlueprints([FromQuery] BlueprintType type, [FromBody] CreateBlueprintRequest request)
         {
+            var userRole = this._jwtService.GetRoleIdFromToken();
+
             switch (type)
             {
                 case BlueprintType.service:
-                    throw new NotImplementedException();
+                    var eventResult = await _service.CreateEventBlueprint(request, userRole);
+                    return StatusCode(StatusCodes.Status201Created, eventResult);
                 case BlueprintType.eventType:
-                    var result = await _service.CreateServiceBlueprint(request);
-                    return StatusCode(201, result);
+                    var serviceResult = await _service.CreateServiceBlueprint(request, userRole);
+                    return StatusCode(StatusCodes.Status201Created, serviceResult);
                 default:
                     throw new ExceptionBadRequest("Tipo de Blueprint inesperado");
             }

@@ -1,4 +1,4 @@
-﻿namespace Application.DTOs.Response
+﻿namespace Application.DTOs.EvenTask.Response
 {
     public class TaskReferenceResponse
     {

@@ -1,7 +1,6 @@
-﻿
-using Domain.Enums;
+﻿using Domain.Enums;
 
-namespace Application.DTOs.Request
+namespace Application.DTOs.EvenTask.Request
 {
     public class EventTaskFilterRequest
     {

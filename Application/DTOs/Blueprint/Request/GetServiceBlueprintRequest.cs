@@ -1,4 +1,4 @@
-﻿namespace Application.DTOs.Request
+﻿namespace Application.DTOs.Blueprint.Request
 {
     public class GetServiceBlueprintRequest
     {

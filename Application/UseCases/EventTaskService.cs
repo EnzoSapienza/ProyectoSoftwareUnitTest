@@ -1,36 +1,39 @@
-﻿
-using Application.DTOs.Request;
-using Application.DTOs.Response;
+﻿using Application.DTOs.EvenTask.Request;
+using Application.DTOs.EvenTask.Response;
 using Application.Exceptions;
 using Application.Interfaces;
+using Application.Interfaces.IHttpApi;
 using Application.Interfaces.IMappers;
 using Domain.Enums;
 
 namespace Application.UseCases
 {
-    public class EventTaskService : IEventTaskService
+    public class EventTaskService(
+        IEventTaskCommand command,
+        IEventTaskQuery query,
+        IEventTaskMapper mapper,
+        IEventRequest eventRequest) : IEventTaskService
     {
-        private readonly IEventTaskCommand _command;
-        private readonly IEventTaskQuery _query;
-        private readonly IEventTaskMapper _mapper;
+        private readonly IEventTaskCommand _command = command;
+        private readonly IEventTaskQuery _query = query;
+        private readonly IEventTaskMapper _mapper = mapper;
+        private readonly IEventRequest _eventRequest = eventRequest;
 
-        public EventTaskService(IEventTaskCommand command, IEventTaskQuery query, IEventTaskMapper mapper)
-        {
-            _command = command;
-            _query = query;
-            _mapper = mapper;
-        }
-
-        public async Task<CreateEventTaskResponse> CreateEventTask(Guid organizerId,EventTaskRequest request)
+        public async Task<CreateEventTaskResponse> CreateEventTask(Guid organizerId, EventTaskRequest request)
         {
             if (request.DueDate < DateTime.Now)
                 throw new ExceptionBadRequest("La fecha de vencimiento no puede ser en el pasado");
 
+            var eventResponse = await this._eventRequest.GetEvent(request.EventId)
+                ?? throw new ExceptionNotFound("Evento no encontrado");
+
+            if (eventResponse.OrganizerId != organizerId)
+                throw new ExceptionForbidden("El usuario no tiene permisos sobre el evento.");
             // TODO: Implementar comprobación de si existe el evento del EventId
 
-            var eventTask = await this._mapper.GetEventTask(organizerId,request);
+            var eventTask = this._mapper.GetEventTask(organizerId, request);
             await this._command.InsertEventTask(eventTask);
-            return await this._mapper.GetCreateEventTaskResponse(eventTask);
+            return this._mapper.GetCreateEventTaskResponse(eventTask);
         }
 
         public async Task<DetailedEventTaskResponse> GetEventTaskById(int id)
@@ -38,42 +41,25 @@ namespace Application.UseCases
             if (id <= 0)
                 throw new ExceptionBadRequest("El Id debe ser un valor positivo");
 
-            var eventTask = await _query.GetEventTaskById(id);
-            if (eventTask == null)
-                throw new ExceptionNotFound("Tarea del evento no encontrada");
+            var eventTask = await _query.GetEventTaskById(id)
+                ?? throw new ExceptionNotFound("Tarea del evento no encontrada");
 
             // Siempre devolver el DTO detallado 
-            return await this._mapper.GetDetailedEventTaskResponse(eventTask);
-        }
-
-        public async Task<decimal> GetTaskProgress(int eventId)
-        {
-            var taskProgressCount = await _query.GetEventTasksCount(StatusEnum.EnProgreso, eventId);
-            var taskCompletedCount = await _query.GetEventTasksCount(StatusEnum.Completada, eventId);
-
-            if (taskCompletedCount == 0)
-            {   
-                return 0;
-            }
-
-            var percentage = (decimal)taskCompletedCount / (taskProgressCount + taskCompletedCount);
-
-            return percentage;
+            return this._mapper.GetDetailedEventTaskResponse(eventTask);
         }
 
         public async Task<EventTaskResponse> Update(int id, EventTaskUpdate dto)
         {
             // Primero verificar si existe
-            var entity = await _query.GetById(id);
-            if (entity == null)
-                throw new KeyNotFoundException($"Tarea {id} no encontrada.");
+            var entity = await _query.GetById(id)
+                ?? throw new KeyNotFoundException($"Tarea {id} no encontrada.");
 
-            entity = await this._mapper.UpdateEventTask(entity, dto);
+            entity = this._mapper.UpdateEventTask(entity, dto);
 
             // Actualizar usando el Command
             await _command.Update(entity);
 
-            return await this._mapper.GetEventTaskResponse(entity);
+            return this._mapper.GetEventTaskResponse(entity);
         }
 
         // Nuevo método para manejar filtros completos
@@ -98,14 +84,14 @@ namespace Application.UseCases
 
             if (tasks == null || !tasks.Any())
             {
-                return new List<EventTaskResponse>();
+                return [];
             }
 
 
             var responseList = new List<EventTaskResponse>();
             foreach (var task in tasks)
             {
-                responseList.Add(await _mapper.GetEventTaskResponse(task));
+                responseList.Add(_mapper.GetEventTaskResponse(task));
             }
 
             return responseList;

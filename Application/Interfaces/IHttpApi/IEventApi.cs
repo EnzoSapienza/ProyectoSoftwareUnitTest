@@ -9,6 +9,6 @@ namespace Application.Interfaces.IHttpApi
         Task<ApiResponse<EventResponse>> GetEvent(int id);
 
         [Get("/EventType/{id}")]
-        Task<ApiResponse<EventTypeResponse>> GetEventType(int id);
+        Task<ApiResponse<IdResponse>> GetEventType(int id);
     }
 }

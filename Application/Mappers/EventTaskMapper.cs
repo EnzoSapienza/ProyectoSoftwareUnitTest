@@ -1,5 +1,5 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
+﻿using Application.DTOs.EvenTask.Request;
+using Application.DTOs.EvenTask.Response;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
 using Domain.Enums;
@@ -10,13 +10,14 @@ namespace Application.Mappers
     {
         private readonly IBlueprintMapper _blueprintMapper = blueprintMapper;
 
-        public async Task<EventTask> GetEventTask(Guid organizerId, EventTaskRequest request)
+        public EventTask GetEventTask(Guid organizerId, EventTaskRequest request)
         {
             return new EventTask
             {
                 EventId = request.EventId,
                 OrganizerId = organizerId,
                 Name = request.Name,
+                Description = request.Description,
                 DueDate = request.DueDate,
                 Status = StatusEnum.Pendiente,
                 Result = string.Empty,
@@ -25,7 +26,7 @@ namespace Application.Mappers
             };
         }
 
-        public async Task<CreateEventTaskResponse> GetCreateEventTaskResponse(EventTask entity)
+        public CreateEventTaskResponse GetCreateEventTaskResponse(EventTask entity)
         {
             return new CreateEventTaskResponse
             {
@@ -37,9 +38,9 @@ namespace Application.Mappers
             };
         }
 
-        public async Task<EventTaskResponse> GetEventTaskResponse(EventTask entity)
+        public EventTaskResponse GetEventTaskResponse(EventTask entity)
         {
-            return await Task.FromResult(new EventTaskResponse
+            return new EventTaskResponse
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
@@ -50,13 +51,13 @@ namespace Application.Mappers
                 Result = entity.Result,
                 CreatedAt = entity.CreatedAt,
                 UpdatedAt = entity.UpdatedAt
-            });
+            };
         }
 
 
-        public async Task<DetailedEventTaskResponse> GetDetailedEventTaskResponse(EventTask entity)
+        public DetailedEventTaskResponse GetDetailedEventTaskResponse(EventTask entity)
         {
-            return await Task.FromResult(new DetailedEventTaskResponse
+            return new DetailedEventTaskResponse
             {
                 Id = entity.Id,
                 EventId = entity.EventId,
@@ -72,20 +73,21 @@ namespace Application.Mappers
                 // Incluir Blueprint y TaskReferences
                 Blueprint = entity.Blueprint == null ? null :
                     this._blueprintMapper.GetTaskBlueprintResponse(entity.Blueprint),
-                
+
                 TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
                 {
                     Id = tr.Id,
                     EntityId = tr.EntityId,
                     EntityType = tr.EntityType,
                     EventTaskId = tr.EventTaskId
-                }).ToList()
-            });
+                })
+            };
         }
 
-        public async Task<EventTask> UpdateEventTask(EventTask entity, EventTaskUpdate dto)
+        public EventTask UpdateEventTask(EventTask entity, EventTaskUpdate dto)
         {
             entity.Name = dto.Name ?? entity.Name;
+            entity.Description = dto.Description ?? entity.Description;
             entity.DueDate = dto.DueDate ?? entity.DueDate;
             entity.Status = dto.Status ?? entity.Status;
             entity.Result = dto.Result ?? entity.Result;
@@ -94,7 +96,7 @@ namespace Application.Mappers
             return entity;
         }
 
-        public async Task<List<EventTask>> GetAllTasks(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
+        public IEnumerable<EventTask> GetAllTasks(IEnumerable<TaskBlueprint> blueprints, int eventId, DateTime eventDate, Guid organizerId)
         {
             var result = new List<EventTask>();
 
@@ -129,11 +131,9 @@ namespace Application.Mappers
             return result;
         }
 
-        public async Task<List<CreateEventTaskResponse>> GetAllCreateResponses(IList<EventTask> entities)
+        public IEnumerable<CreateEventTaskResponse> GetAllCreateResponses(IEnumerable<EventTask> entities)
         {
-            var tasks = entities.Select(e => GetCreateEventTaskResponse(e));
-            var array = await Task.WhenAll(tasks);
-            return array.ToList();
+            return entities.Select(GetCreateEventTaskResponse);
         }
     }
 }

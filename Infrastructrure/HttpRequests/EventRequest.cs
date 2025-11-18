@@ -25,7 +25,7 @@ namespace Infrastructrure.HttpRequests
             });
         }
 
-        public async Task<EventTypeResponse?> GetEventType(int id)
+        public async Task<IdResponse?> GetEventType(int id)
         {
             return await Fetch(async () =>
             {

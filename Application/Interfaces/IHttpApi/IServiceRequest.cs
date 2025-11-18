@@ -4,6 +4,7 @@ namespace Application.Interfaces.IHttpApi
 {
     public interface IServiceRequest
     {
-        Task<List<ContractResponse>> GetServices(List<int> serviceIds);
+        Task<ContractResponse?> GetServiceById(int serviceId);
+        Task<IEnumerable<ContractResponse>> GetServices(IEnumerable<int> serviceIds);
     }
 }

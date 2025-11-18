@@ -1,16 +1,18 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
+﻿using Application.DTOs.Blueprint.Request;
+using Application.DTOs.Blueprint.Response;
+using Application.DTOs.EvenTask.Response;
 
 namespace Application.Interfaces
 {
     public interface IBlueprintService
     {
-        Task<IList<CreateBlueprintResponse>> CreateServiceBlueprint(List<CreateBlueprintRequest> request);
+        Task<IEnumerable<IdResponse>> CreateEventBlueprint(CreateBlueprintRequest request, int userRole);
+        Task<IEnumerable<IdResponse>> CreateServiceBlueprint(CreateBlueprintRequest request, int userRole);
 
-        Task<IList<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
+        Task<IEnumerable<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
 
-        Task<IList<TaskBlueprintResponse>> GetEventBlueprints(int eventTypeId);
+        Task<IEnumerable<TaskBlueprintResponse>> GetEventBlueprints(int eventTypeId);
         
-        Task<IList<TaskBlueprintResponse>> GetServiceBlueprints(int serviceIds);
+        Task<IEnumerable<TaskBlueprintResponse>> GetServiceBlueprints(int serviceIds);
     }
 }
