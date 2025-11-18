@@ -1,20 +1,12 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
-using Application.Interfaces;
+﻿using Application.Interfaces;
 using Infrastructrure.Persistence;
-using Microsoft.EntityFrameworkCore;
 using Domain.Entities;
 
 namespace Infrastructrure.Command
 {
-    public class EventTaskCommand : IEventTaskCommand
+    public class EventTaskCommand(TaskDbContext context) : IEventTaskCommand
     {
-        private readonly TaskDbContext _context;
-
-        public EventTaskCommand(TaskDbContext context)
-        {
-            _context = context;
-        }
+        private readonly TaskDbContext _context = context;
 
         public async Task InsertEventTask(EventTask eventTask)
         {

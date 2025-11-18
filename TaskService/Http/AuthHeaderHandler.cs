@@ -1,8 +1,3 @@
-using Microsoft.AspNetCore.Http;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
-
 namespace Template.Http
 {
     // Propaga el header Authorization entrante a las llamadas salientes si no está presente.

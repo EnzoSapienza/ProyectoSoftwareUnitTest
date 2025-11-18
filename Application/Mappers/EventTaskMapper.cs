@@ -6,7 +6,7 @@ using Domain.Enums;
 
 namespace Application.Mappers
 {
-    public class EventTaskMapper (IBlueprintMapper blueprintMapper): IEventTaskMapper
+    public class EventTaskMapper(IBlueprintMapper blueprintMapper) : IEventTaskMapper
     {
         private readonly IBlueprintMapper _blueprintMapper = blueprintMapper;
 
@@ -134,6 +134,12 @@ namespace Application.Mappers
         public IEnumerable<CreateEventTaskResponse> GetAllCreateResponses(IEnumerable<EventTask> entities)
         {
             return entities.Select(GetCreateEventTaskResponse);
+        }
+
+        public IEnumerable<EventTaskResponse> GetAllResponses(IEnumerable<EventTask> tasks)
+        {
+            return tasks.Select(GetEventTaskResponse);
+            throw new NotImplementedException();
         }
     }
 }

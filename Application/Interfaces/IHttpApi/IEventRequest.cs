@@ -1,4 +1,5 @@
-﻿using Application.DTOs.External;
+﻿using Application.DTOs;
+using Application.DTOs.External;
 
 namespace Application.Interfaces.IHttpApi
 {

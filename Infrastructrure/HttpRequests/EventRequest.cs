@@ -1,21 +1,14 @@
-﻿using Application.DTOs.External;
-using Application.DTOs.Response;
+﻿using Application.DTOs;
+using Application.DTOs.External;
 using Application.Interfaces.IHttpApi;
 using Infrastructure.HttpRequest;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructrure.HttpRequests
 {
-    public class EventRequest : AbstractRequest<EventRequest>, IEventRequest
+    public class EventRequest(ILogger<EventRequest> logger, IEventApi api) : AbstractRequest<EventRequest>(logger), IEventRequest
     {
-        private readonly IEventApi _api;
-
-        public EventRequest(ILogger<EventRequest> logger, IEventApi api) : base(logger) => this._api = api;
+        private readonly IEventApi _api = api;
 
         public async Task<EventResponse?> GetEvent(int id)
         {

@@ -1,26 +1,15 @@
-﻿using Application.DTOs.Request;
-using Application.DTOs.Response;
-using Application.Interfaces;
+﻿using Application.Interfaces;
 using Domain.Entities;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Application.DTOs.Response;
 using Domain.Enums;
+using Application.DTOs.EvenTask.Request;
 
 namespace Infrastructrure.Query
 {
-    public class EventTaskQuery : IEventTaskQuery
+    public class EventTaskQuery(TaskDbContext context) : IEventTaskQuery
     {
-        private readonly TaskDbContext _context;
-        public EventTaskQuery(TaskDbContext context)
-        {
-            _context = context;
-        }
-
+        private readonly TaskDbContext _context = context;
 
         public async Task<EventTask?> GetById(int id)
         {
@@ -48,68 +37,42 @@ namespace Infrastructrure.Query
             return count;
         }
 
-        // Nuevo método para manejar todos los filtros
-        public async Task<List<EventTask>> GetTasksWithFilters(Guid userId, int? eventId, DateOnly? dueDateFrom, DateOnly? dueDateTo, string? name, StatusEnum? status, bool orderByDateAsc)
+        public async Task<IEnumerable<EventTask>> GetTasks(Guid userId, EventTaskFilterRequest filter)
         {
-            var query = _context.EventTasks
+            return await FilterTasks(filter)
+                .Where(t => t.OrganizerId == userId)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<EventTask>> GetTasks(EventTaskFilterRequest filter)
+        {
+            return await FilterTasks(filter).ToListAsync();
+        }
+
+        private IQueryable<EventTask> FilterTasks(EventTaskFilterRequest filter)
+        {
+            var query = this._context.EventTasks
                 .AsNoTracking()
                 .AsQueryable();
 
-            // Filtro por EventId
-            if (eventId.HasValue)
-            {
-                query = query.Where(et => et.EventId == eventId.Value);
-            }
+            if (filter.EventId.HasValue)
+                query = query.Where(t => t.EventId == filter.EventId);
 
-            // Filtro por rango de fechas
-            if (dueDateFrom.HasValue)
-            {
-                var dueDateFromDateTime = dueDateFrom.Value.ToDateTime(TimeOnly.MinValue);
-                query = query.Where(et => et.DueDate >= dueDateFromDateTime);
-            }
+            if (!string.IsNullOrEmpty(filter.Name))
+                query = query.Where(t => t.Name.Contains(filter.Name));
 
-            if (dueDateTo.HasValue)
-            {
-                var dueDateToDateTime = dueDateTo.Value.ToDateTime(TimeOnly.MaxValue);
-                query = query.Where(et => et.DueDate <= dueDateToDateTime);
-            }
+            if (filter.DueDateFrom.HasValue)
+                query = query.Where(t => t.DueDate >= filter.DueDateFrom);
+            if (filter.DueDateTo.HasValue)
+                query = query.Where(t => t.DueDate >= filter.DueDateTo);
 
-            // Filtro por nombre (búsqueda parcial)
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                query = query.Where(et => et.Name.Contains(name));
-            }
+            if (filter.Status.HasValue)
+                query = query.Where(t => t.Status == filter.Status);
 
-            // Filtro por status
-            if (status.HasValue)
-            {
-                query = query.Where(et => et.Status == status);
-            }
+            if (filter.OrderByDateAsc)
+                query = query.OrderBy(t => t.DueDate);
 
-            // Ordenamiento por fecha de expiración (Due_Date)
-            if (orderByDateAsc)
-            {
-                query = query.OrderBy(et => et.DueDate);
-            }
-            else
-            {
-                query = query.OrderByDescending(et => et.DueDate);
-            }
-
-            return await query.ToListAsync();
-        }
-
-        
-        public async Task<List<EventTask>> GetAllTasksByUserId(Guid userId, StatusEnum? status, bool orderByDateAsc)
-        {
-            return await GetTasksWithFilters(
-                userId: userId,
-                eventId: null,
-                dueDateFrom: null,
-                dueDateTo: null,
-                name: null,
-                status: status,
-                orderByDateAsc: orderByDateAsc);
+            return query;
         }
     }
 }

@@ -2,7 +2,6 @@
 using Application.DTOs.EvenTask.Response;
 using Application.Exceptions;
 using Application.Interfaces;
-using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,21 +30,26 @@ namespace TaskService.Controllers
 
 
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(CreateEventTaskResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(DetailedEventTaskResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<EventTaskResponse>> GetEventTaskById([FromRoute] int id)
+        public async Task<ActionResult<DetailedEventTaskResponse>> GetEventTaskById([FromRoute] int id)
         {
             if (id <= 0)
                 throw new ExceptionBadRequest("El ID de la tarea debe ser positivo");
             var organizerId = this._jwtService.GetUserIdFromToken();
-            var result = await _service.GetEventTaskById(id);
+            var result = await _service.GetEventTaskById(id, organizerId);
             return Ok(result);
         }
 
         [HttpPatch("{id}")]
+        [ProducesResponseType(typeof(EventTaskResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
         public async Task<ActionResult<EventTaskResponse>> UpdateEventTask([FromRoute] int id, [FromBody] EventTaskUpdate dto)
         {
             if (id <= 0)
@@ -55,20 +59,17 @@ namespace TaskService.Controllers
             return Ok(result);
         }
 
-        [HttpGet("filter")]
+        [HttpGet]
+        [ProducesResponseType(typeof(EventTaskResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiError), StatusCodes.Status404NotFound)]
         public async Task<ActionResult<EventTaskResponse>> GetTasksWithFilters([FromQuery] EventTaskFilterRequest filters)
         {
+            var organizerRole = _jwtService.GetRoleIdFromToken();
             var userId = _jwtService.GetUserIdFromToken();
-            var result = await this._service.GetTasksWithFilters(userId, filters);
-
-            return Ok(result);
-        }
-
-        [HttpGet]
-        public async Task<ActionResult<EventTaskResponse>> GetAllEventTasks([FromQuery] StatusEnum? status, [FromQuery] bool orderByDateAsc = true)
-        {
-            var userId = _jwtService.GetUserIdFromToken();
-            var result = await this._service.GetAllTasks(userId, status, orderByDateAsc);
+            var result = await this._service.GetAllTasks(userId, filters, organizerRole);
 
             return Ok(result);
         }

@@ -1,5 +1,6 @@
 ﻿using Domain.Entities;
 using Domain.Enums;
+using Application.DTOs.EvenTask.Request;
 
 namespace Application.Interfaces
 {
@@ -11,8 +12,7 @@ namespace Application.Interfaces
 
         Task<int> GetEventTasksCount(StatusEnum status, int eventId);
 
-        Task<List<EventTask>> GetAllTasksByUserId(Guid userId, StatusEnum? status, bool orderByDateAsc);
-
-        Task<List<EventTask>> GetTasksWithFilters(Guid userId, int? eventId, DateOnly? dueDateFrom, DateOnly? dueDateTo, string? name, StatusEnum? status, bool orderByDateAsc);
+        Task<IEnumerable<EventTask>> GetTasks(Guid userId, EventTaskFilterRequest filter);
+        Task<IEnumerable<EventTask>> GetTasks(EventTaskFilterRequest filter);
     }
 }

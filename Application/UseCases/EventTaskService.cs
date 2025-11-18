@@ -4,7 +4,6 @@ using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IHttpApi;
 using Application.Interfaces.IMappers;
-using Domain.Enums;
 
 namespace Application.UseCases
 {
@@ -29,20 +28,22 @@ namespace Application.UseCases
 
             if (eventResponse.OrganizerId != organizerId)
                 throw new ExceptionForbidden("El usuario no tiene permisos sobre el evento.");
-            // TODO: Implementar comprobación de si existe el evento del EventId
 
             var eventTask = this._mapper.GetEventTask(organizerId, request);
             await this._command.InsertEventTask(eventTask);
             return this._mapper.GetCreateEventTaskResponse(eventTask);
         }
 
-        public async Task<DetailedEventTaskResponse> GetEventTaskById(int id)
+        public async Task<DetailedEventTaskResponse> GetEventTaskById(int id, Guid organizerId)
         {
             if (id <= 0)
                 throw new ExceptionBadRequest("El Id debe ser un valor positivo");
 
             var eventTask = await _query.GetEventTaskById(id)
                 ?? throw new ExceptionNotFound("Tarea del evento no encontrada");
+
+            if (eventTask.OrganizerId != organizerId)
+                throw new ExceptionForbidden("El usuario no tiene permisos sobre la tarea.");
 
             // Siempre devolver el DTO detallado 
             return this._mapper.GetDetailedEventTaskResponse(eventTask);
@@ -63,53 +64,14 @@ namespace Application.UseCases
         }
 
         // Nuevo método para manejar filtros completos
-        public async Task<List<EventTaskResponse>> GetTasksWithFilters(Guid userId, EventTaskFilterRequest filters)
+        public async Task<IEnumerable<EventTaskResponse>> GetAllTasks(Guid userId, EventTaskFilterRequest filter, int organizerRole)
         {
+            var tasks = (organizerRole == 2) ?
+                await _query.GetTasks(filter) :
+                await _query.GetTasks(userId, filter);
 
-            // Validación de rango de fechas
-            if (filters.DueDateFrom.HasValue && filters.DueDateTo.HasValue &&
-                filters.DueDateFrom > filters.DueDateTo)
-            {
-                throw new ExceptionBadRequest("La fecha 'desde' no puede ser mayor que la fecha 'hasta'");
-            }
-
-            var tasks = await _query.GetTasksWithFilters(
-                userId: userId,
-                eventId: filters.EventId,
-                dueDateFrom: filters.DueDateFrom,
-                dueDateTo: filters.DueDateTo,
-                name: filters.Name,
-                status: filters.Status,
-                orderByDateAsc: filters.OrderByDateAsc);
-
-            if (tasks == null || !tasks.Any())
-            {
-                return [];
-            }
-
-
-            var responseList = new List<EventTaskResponse>();
-            foreach (var task in tasks)
-            {
-                responseList.Add(_mapper.GetEventTaskResponse(task));
-            }
-
-            return responseList;
+            return _mapper.GetAllResponses(tasks);
         }
 
-        // Método existente actualizado para usar el nuevo método de filtros
-        public async Task<List<EventTaskResponse>> GetAllTasks(
-            Guid userId,
-            StatusEnum? status,
-            bool orderByDateAsc)
-        {
-            var filters = new EventTaskFilterRequest
-            {
-                Status = status,
-                OrderByDateAsc = orderByDateAsc
-            };
-
-            return await GetTasksWithFilters(userId, filters);
-        }
     }
 }

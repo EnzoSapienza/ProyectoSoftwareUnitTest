@@ -1,4 +1,4 @@
-﻿namespace Application.DTOs.Blueprint.Response
+﻿namespace Application.DTOs
 {
     public class IdResponse
     {

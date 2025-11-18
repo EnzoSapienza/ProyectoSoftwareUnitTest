@@ -12,6 +12,7 @@ namespace Application.Interfaces.IMappers
         CreateEventTaskResponse GetCreateEventTaskResponse(EventTask entity);
         IEnumerable<CreateEventTaskResponse> GetAllCreateResponses(IEnumerable<EventTask> entities);
         EventTaskResponse GetEventTaskResponse(EventTask enitity);
+        IEnumerable<EventTaskResponse> GetAllResponses(IEnumerable<EventTask> tasks);
         DetailedEventTaskResponse GetDetailedEventTaskResponse(EventTask entity);
     }
 }

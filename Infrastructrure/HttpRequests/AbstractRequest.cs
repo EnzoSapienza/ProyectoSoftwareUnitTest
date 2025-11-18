@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using Refit;
-using System.Net;
 
 namespace Infrastructure.HttpRequest
 {
