@@ -72,15 +72,7 @@ namespace Application.Mappers
 
                 // Incluir Blueprint y TaskReferences
                 Blueprint = entity.Blueprint == null ? null :
-                    this._blueprintMapper.GetTaskBlueprintResponse(entity.Blueprint),
-
-                TaskReferences = entity.TaskReferences?.Select(tr => new TaskReferenceResponse
-                {
-                    Id = tr.Id,
-                    EntityId = tr.EntityId,
-                    EntityType = tr.EntityType,
-                    EventTaskId = tr.EventTaskId
-                })
+                    this._blueprintMapper.GetTaskBlueprintResponse(entity.Blueprint)
             };
         }
 
