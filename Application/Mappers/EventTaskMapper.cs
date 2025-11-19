@@ -1,5 +1,5 @@
-﻿using Application.DTOs.EvenTask.Request;
-using Application.DTOs.EvenTask.Response;
+﻿using Application.DTOs.Request.EventTask;
+using Application.DTOs.Response.EventTask;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
 using Domain.Enums;

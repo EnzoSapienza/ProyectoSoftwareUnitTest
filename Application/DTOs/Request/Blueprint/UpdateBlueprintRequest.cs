@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Application.DTOs.Blueprint.Request
+namespace Application.DTOs.Request.Blueprint
 {
     public class UpdateBlueprintRequest : IValidatableObject
     {

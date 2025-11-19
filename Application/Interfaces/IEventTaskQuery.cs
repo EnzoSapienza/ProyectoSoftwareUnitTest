@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 using Domain.Enums;
-using Application.DTOs.EvenTask.Request;
+using Application.DTOs.Request.EventTask;
 
 namespace Application.Interfaces
 {

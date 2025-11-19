@@ -3,7 +3,7 @@ using Domain.Entities;
 using Infrastructrure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Domain.Enums;
-using Application.DTOs.EvenTask.Request;
+using Application.DTOs.Request.EventTask;
 
 namespace Infrastructrure.Query
 {
@@ -15,7 +15,6 @@ namespace Infrastructrure.Query
         {
             var entity = await _context.EventTasks
                 .Include(e => e.Blueprint)
-                .Include(e => e.TaskReferences)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == id);
 
@@ -26,7 +25,6 @@ namespace Infrastructrure.Query
         {
             var query = await _context.EventTasks
                 .Include(et => et.Blueprint)
-                .Include(et => et.TaskReferences)
                 .FirstOrDefaultAsync(et => et.Id == id);
             return query;
         }

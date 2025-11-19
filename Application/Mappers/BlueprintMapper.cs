@@ -1,6 +1,6 @@
 ﻿using Application.DTOs;
-using Application.DTOs.Blueprint.Request;
-using Application.DTOs.Blueprint.Response;
+using Application.DTOs.Request.Blueprint;
+using Application.DTOs.Response;
 using Application.Interfaces.IMappers;
 using Domain.Entities;
 

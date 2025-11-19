@@ -15,4 +15,9 @@
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\Blueprint\Request\" />
+    <Folder Include="DTOs\Blueprint\Response\" />
+  </ItemGroup>
+
 </Project>

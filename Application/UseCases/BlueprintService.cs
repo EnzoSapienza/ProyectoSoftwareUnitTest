@@ -1,8 +1,8 @@
 ﻿using Application.DTOs;
-using Application.DTOs.Blueprint.Request;
-using Application.DTOs.Blueprint.Response;
-using Application.DTOs.EvenTask.Response;
 using Application.DTOs.External;
+using Application.DTOs.Request.Blueprint;
+using Application.DTOs.Response;
+using Application.DTOs.Response.EventTask;
 using Application.Exceptions;
 using Application.Interfaces;
 using Application.Interfaces.IHttpApi;
@@ -58,10 +58,8 @@ namespace Application.UseCases
 
         public async Task<IEnumerable<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request)
         {
-            var eventResponse = await this._eventRequest.GetEvent(request.EventId);
-
-            if (eventResponse == null)
-                throw new ExceptionNotFound("El evento especificado no se encontró.");
+            var eventResponse = await this._eventRequest.GetEvent(request.EventId)
+                ?? throw new ExceptionNotFound("El evento especificado no se encontró.");
 
             if (eventResponse.OrganizerId != organizerId)
                 throw new ExceptionBadRequest("El evento no le pertenece al usuario.");

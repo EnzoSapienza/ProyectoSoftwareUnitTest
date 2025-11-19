@@ -14,7 +14,7 @@ namespace Infrastructrure.HttpRequests
         {
             return await Fetch(async () =>
             {
-                return await this._api.GetEvent(id);
+                return await this._api.GetEvent(id, ["Contracts"]);
             });
         }
 

@@ -1,4 +1,4 @@
-﻿namespace Application.DTOs.EvenTask.Response
+﻿namespace Application.DTOs.Response.EventTask
 {
     public class CreateEventTaskResponse
     {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 
-namespace Application.DTOs.EvenTask.Request
+namespace Application.DTOs.Request.EventTask
 {
     public class EventTaskRequest
     {
