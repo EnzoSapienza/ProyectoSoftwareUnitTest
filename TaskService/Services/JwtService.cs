@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
 
-namespace Application.UseCases
+namespace TaskService.Services
 {
-    public class JwtService: IJwtService
+    public class JwtService : IJwtService
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
 
