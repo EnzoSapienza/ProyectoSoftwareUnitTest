@@ -1,4 +1,5 @@
-﻿using Application.DTOs.External;
+﻿using Application.DTOs;
+using Application.DTOs.External;
 using Application.Interfaces.IHttpApi;
 using Infrastructure.HttpRequest;
 using Microsoft.Extensions.Logging;
@@ -9,7 +10,7 @@ namespace Infrastructrure.HttpRequests
     {
         private readonly IServiceApi _api = api;
 
-        public async Task<ContractResponse?> GetServiceById(int serviceId)
+        public async Task<IdResponse?> GetServiceById(int serviceId)
         {
             _logger.LogInformation("Petición HTTPS para obtener el servicio: {serviceId}", serviceId);
             return await Fetch(async () =>

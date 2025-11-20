@@ -56,11 +56,11 @@ namespace TaskService.Controllers
 
         [HttpPost]
         [Authorize]
-        [ProducesResponseType(typeof(IEnumerable<IdResponse>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(IEnumerable<TaskBlueprintResponse>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(typeof(ApiError), StatusCodes.Status403Forbidden)]
-        public async Task<ActionResult<IEnumerable<IdResponse>>> CreateBlueprints([FromQuery] BlueprintType type, [FromBody] CreateBlueprintRequest request)
+        public async Task<ActionResult<IEnumerable<TaskBlueprintResponse>>> CreateBlueprints([FromQuery] BlueprintType type, [FromBody] CreateBlueprintRequest request)
         {
             var userRole = this._jwtService.GetRoleIdFromToken();
 

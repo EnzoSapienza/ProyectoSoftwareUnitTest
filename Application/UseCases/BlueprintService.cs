@@ -28,7 +28,7 @@ namespace Application.UseCases
         private readonly IEventRequest _eventRequest = eventRequest;
         private readonly IServiceRequest _serviceRequest = serviceRequest;
 
-        public async Task<IEnumerable<IdResponse>> CreateEventBlueprint(CreateBlueprintRequest request, int userRole)
+        public async Task<IEnumerable<TaskBlueprintResponse>> CreateEventBlueprint(CreateBlueprintRequest request, int userRole)
         {
             if (userRole != 2)
                 throw new ExceptionBadRequest("Sólo los administradores pueden crear blueprints.");
@@ -38,11 +38,11 @@ namespace Application.UseCases
 
             var blueprints = this._mapper.GetAllEventBlueprints(request);
             await this._command.AddRangeAsync(blueprints);
-            return this._mapper.GetAllCreateResponses(blueprints);
+            return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 
 
-        public async Task<IEnumerable<IdResponse>> CreateServiceBlueprint(CreateBlueprintRequest request, int userRole)
+        public async Task<IEnumerable<TaskBlueprintResponse>> CreateServiceBlueprint(CreateBlueprintRequest request, int userRole)
         {
             if (userRole != 2)
                 throw new ExceptionBadRequest("Sólo los administradores pueden crear blueprints.");
@@ -52,7 +52,7 @@ namespace Application.UseCases
 
             var blueprints = this._mapper.GetAllServiceBlueprints(request);
             await this._command.AddRangeAsync(blueprints);
-            return this._mapper.GetAllCreateResponses(blueprints);
+            return this._mapper.GetAllTaskBlueprintResponse(blueprints);
         }
 
 
@@ -68,7 +68,7 @@ namespace Application.UseCases
 
             if (eventResponse.Contracts.Count > 0)
             {
-                var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId).ToList();
+                var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId);
                 var serviceBlueprints = await this._query.GetServiceBlueprints(serviceIds, request.EventId);
                 tasks.AddRange(await CreateTasksFromBlueprints(organizerId, serviceBlueprints, eventResponse));
             }

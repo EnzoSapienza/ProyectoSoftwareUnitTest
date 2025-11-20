@@ -7,8 +7,8 @@ namespace Application.Interfaces
 {
     public interface IBlueprintService
     {
-        Task<IEnumerable<IdResponse>> CreateEventBlueprint(CreateBlueprintRequest request, int userRole);
-        Task<IEnumerable<IdResponse>> CreateServiceBlueprint(CreateBlueprintRequest request, int userRole);
+        Task<IEnumerable<TaskBlueprintResponse>> CreateEventBlueprint(CreateBlueprintRequest request, int userRole);
+        Task<IEnumerable<TaskBlueprintResponse>> CreateServiceBlueprint(CreateBlueprintRequest request, int userRole);
 
         Task<IEnumerable<CreateEventTaskResponse>> CreateTasks(Guid organizerId, TaskByBlueprintRequest request);
 

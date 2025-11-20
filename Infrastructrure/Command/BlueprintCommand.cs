@@ -9,8 +9,7 @@ namespace Infrastructrure.Command
         private readonly TaskDbContext _context = context;
         public async Task AddRangeAsync(IEnumerable<TaskBlueprint> Blueprints)
         {
-            await this._context.TaskBlueprints
-                .AddRangeAsync(Blueprints);
+            await this._context.TaskBlueprints.AddRangeAsync(Blueprints);
             await this._context.SaveChangesAsync();
         }
 
