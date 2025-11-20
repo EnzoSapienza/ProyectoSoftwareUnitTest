@@ -24,7 +24,7 @@ namespace Application.Mappers
                 Description = r.Description,
                 DaysBeforeEvent = r.DaysBeforeEvent,
                 AssociatedServiceId = request.AssociatedResourceId,
-            });
+            }).ToList();
         }
         public IEnumerable<EventBlueprint> GetAllEventBlueprints(CreateBlueprintRequest request)
         {
@@ -34,7 +34,7 @@ namespace Application.Mappers
                 Description = r.Description,
                 DaysBeforeEvent = r.DaysBeforeEvent,
                 AssociatedTypeId = request.AssociatedResourceId,
-            });
+            }).ToList();
         }
 
         private TaskBlueprintResponse GetTaskBlueprintResponse(EventBlueprint blueprint)

@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTOs.Request.Blueprint;
+using Application.Interfaces;
 using Domain.Entities;
 using Infrastructrure.Persistence;
 
@@ -9,7 +10,7 @@ namespace Infrastructrure.Command
         private readonly TaskDbContext _context = context;
         public async Task AddRangeAsync(IEnumerable<TaskBlueprint> Blueprints)
         {
-            await this._context.TaskBlueprints.AddRangeAsync(Blueprints);
+            this._context.TaskBlueprints.AddRange(Blueprints.ToList());
             await this._context.SaveChangesAsync();
         }
 
