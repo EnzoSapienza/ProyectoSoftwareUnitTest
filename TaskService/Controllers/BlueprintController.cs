@@ -43,10 +43,10 @@ namespace TaskService.Controllers
 
             switch (type)
             {
-                case BlueprintType.service:
+                case BlueprintType.eventType:
                     var eventBlueprints = await this._service.GetEventBlueprints(referenceId);
                     return Ok(eventBlueprints);
-                case BlueprintType.eventType:
+                case BlueprintType.service:
                     var serviceBlueprints = await this._service.GetServiceBlueprints(referenceId);
                     return Ok(serviceBlueprints);
                 default:
@@ -66,10 +66,10 @@ namespace TaskService.Controllers
 
             switch (type)
             {
-                case BlueprintType.service:
+                case BlueprintType.eventType:
                     var eventResult = await _service.CreateEventBlueprint(request, userRole);
                     return StatusCode(StatusCodes.Status201Created, eventResult);
-                case BlueprintType.eventType:
+                case BlueprintType.service:
                     var serviceResult = await _service.CreateServiceBlueprint(request, userRole);
                     return StatusCode(StatusCodes.Status201Created, serviceResult);
                 default:
