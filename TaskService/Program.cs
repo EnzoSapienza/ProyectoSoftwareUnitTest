@@ -15,6 +15,7 @@ using Microsoft.OpenApi.Models;
 using Refit;
 using System.Text;
 using System.Text.Json.Serialization;
+using TaskService.Services;
 using Template.Http;
 using Template.Middleware;
 
