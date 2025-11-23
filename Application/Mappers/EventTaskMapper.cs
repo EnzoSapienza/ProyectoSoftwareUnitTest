@@ -83,6 +83,7 @@ namespace Application.Mappers
             entity.DueDate = dto.DueDate ?? entity.DueDate;
             entity.Status = dto.Status ?? entity.Status;
             entity.Result = dto.Result ?? entity.Result;
+            entity.GoogleTaskId = dto.GoogleTaskId ?? entity.GoogleTaskId;
             entity.UpdatedAt = DateTime.UtcNow;
 
             return entity;

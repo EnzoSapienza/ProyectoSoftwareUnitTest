@@ -20,6 +20,9 @@ namespace Domain.Entities
         [Column("event_id")]
         public required int EventId { get; set; }
 
+        [Column("google_task_id", TypeName = "varchar(MAX)")]
+        public string? GoogleTaskId { get; set; }
+
         // Properties
 
         [Required]

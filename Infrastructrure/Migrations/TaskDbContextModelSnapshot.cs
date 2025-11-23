@@ -52,6 +52,10 @@ namespace Infrastructrure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("event_id");
 
+                    b.Property<string>("GoogleTaskId")
+                        .HasColumnType("varchar(MAX)")
+                        .HasColumnName("google_task_id");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("varchar(MAX)")

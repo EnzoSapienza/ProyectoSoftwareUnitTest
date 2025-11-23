@@ -19,6 +19,10 @@ namespace Application.DTOs.Request.EventTask
 
         [MinLength(1)]
         [NotWhiteSpace]
+        public string? GoogleTaskId { get; set; }
+
+        [MinLength(1)]
+        [NotWhiteSpace]
         public string? Result { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
