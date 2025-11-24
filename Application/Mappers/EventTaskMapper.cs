@@ -46,7 +46,7 @@ namespace Application.Mappers
                 EventId = entity.EventId,
                 BlueprintId = entity.BlueprintId,
                 Name = entity.Name,
-                Description = entity.Description
+                Description = entity.Description,
                 DueDate = entity.DueDate,
                 Status = entity.Status,
                 Result = entity.Result,
