@@ -51,7 +51,8 @@ namespace Application.Mappers
                 Status = entity.Status,
                 Result = entity.Result,
                 CreatedAt = entity.CreatedAt,
-                UpdatedAt = entity.UpdatedAt
+                UpdatedAt = entity.UpdatedAt,
+                GoogleTaskId = entity.GoogleTaskId
             };
         }
 

@@ -24,5 +24,7 @@ namespace Application.DTOs.Response.EventTask
         public DateTime CreatedAt { get; set; }
         
         public DateTime UpdatedAt { get; set; }
+
+        public string? GoogleTaskId { get; internal set; }
     }
 }
