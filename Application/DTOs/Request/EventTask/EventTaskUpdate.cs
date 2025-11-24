@@ -28,7 +28,7 @@ namespace Application.DTOs.Request.EventTask
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (string.IsNullOrEmpty(Name) && string.IsNullOrEmpty(Description) && string.IsNullOrEmpty(Result)
-                && !DueDate.HasValue && !Status.HasValue)
+                && !DueDate.HasValue && !Status.HasValue && string.IsNullOrEmpty(GoogleTaskId))
                 yield return new ValidationResult("Al menos un parámetro debe tener valor",
                     [nameof(Name), nameof(Description), nameof(Result), nameof(DueDate), nameof(Status)]);
         }
