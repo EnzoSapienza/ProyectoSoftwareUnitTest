@@ -8,6 +8,6 @@
         
         public required IdResponse EventType { get; set; }
 
-        public required List<ContractResponse> Contracts { get; set; }
+        public required IEnumerable<ContractResponse> Contracts { get; set; }
     }
 }

@@ -66,14 +66,14 @@ namespace Application.UseCases
 
             List<CreateEventTaskResponse> tasks = [];
 
-            if (eventResponse.Contracts.Count > 0)
+            if (eventResponse.Contracts.Any())
             {
                 var serviceIds = eventResponse.Contracts.Select(s => s.ServiceId);
                 var serviceBlueprints = await this._query.GetServiceBlueprints(serviceIds, request.EventId);
                 tasks.AddRange(await CreateTasksFromBlueprints(organizerId, serviceBlueprints, eventResponse));
             }
 
-            var typeBlueprints = await this._query.GetServiceBlueprints(eventResponse.EventType.Id, request.EventId);
+            var typeBlueprints = await this._query.GetEventBlueprints(eventResponse.EventType.Id, request.EventId);
             tasks.AddRange(await CreateTasksFromBlueprints(organizerId, typeBlueprints, eventResponse));
 
             return tasks;
