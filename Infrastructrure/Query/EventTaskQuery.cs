@@ -69,6 +69,9 @@ namespace Infrastructrure.Query
 
             if (filter.OrderByDateAsc)
                 query = query.OrderBy(t => t.DueDate);
+            else
+                query = query.OrderByDescending(t => t.DueDate);
+
 
             return query;
         }
