@@ -12,7 +12,7 @@ namespace Application.DTOs.Request.Blueprint
         [NotWhiteSpace]
         public string? Description { get; set; }
 
-        [Required]
+        [Range(1, int.MaxValue)]
         public int? DaysBeforeEvent { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
