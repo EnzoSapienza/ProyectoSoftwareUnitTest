@@ -15,7 +15,7 @@ namespace Application.DTOs
             if (value is string v && string.IsNullOrWhiteSpace(v))
             {
                 var memberName = validationContext.MemberName ?? "";
-                var displayName = validationContext.DisplayName ?? memberName;
+                var displayName = validationContext.DisplayName;
 
                 var errorMessage = FormatErrorMessage(displayName);
 
